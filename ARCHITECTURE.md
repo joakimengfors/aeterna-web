@@ -116,7 +116,7 @@ Before any action begins, `GameState.clone()` saves a deep copy. On undo, `Objec
 
 - **Earth**: Capture Water (stand on same hex) OR 3 Forests on board
 - **Water**: Capture Fire OR Fire is trapped (no legal moves)
-- **Fire**: Capture Earth OR trap Earth OR 12 Fire tokens on board
+- **Fire**: Capture Earth OR trap Earth OR all 11 Fire tokens on board
 - **Aeterna**: All 3 elemental powers equal (checked at Aeterna's SOT) OR special ability deck exhausted
 
 ### Aeterna (4th Player)

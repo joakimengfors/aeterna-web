@@ -10,6 +10,7 @@ const ELEMENTAL_NAMES: Record<ElementalType, string> = {
   water: 'Nitsuji',
   fire: 'Krakatoa',
   aeterna: 'Aeterna',
+  air: 'Aethora',
 };
 
 export class GameLog {

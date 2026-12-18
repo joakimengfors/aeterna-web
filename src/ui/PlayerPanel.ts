@@ -5,12 +5,39 @@
 import type { GameState } from '../game/GameState';
 import type { ElementalType, ActionId } from '../game/types';
 import { getActionsForElemental } from '../game/types';
+import { WIND_DIRECTIONS } from '../game/HexGrid';
 
 const HUNT_CHAIN: Record<ElementalType, ElementalType | null> = {
   earth: 'water',
   water: 'fire',
   fire: 'earth',
   aeterna: null,
+  air: null,
+};
+
+// 2v2 variant: Water + Earth hunt Fire; Fire hunts Earth
+const TEAM_HUNT_CHAIN: Record<ElementalType, ElementalType | null> = {
+  earth: 'fire',
+  water: 'fire',
+  fire: 'earth',
+  aeterna: null,
+  air: null,
+};
+
+const TEAM_NAMES: Record<ElementalType, string> = {
+  earth: 'Team Water + Earth',
+  water: 'Team Water + Earth',
+  fire: 'Team Fire + Air',
+  air: 'Team Fire + Air',
+  aeterna: '',
+};
+
+const TEAM_WIN_CONDITIONS: Record<ElementalType, string> = {
+  earth: 'Capture <strong>Krakatoa</strong>',
+  water: 'Capture <strong>Krakatoa</strong>',
+  fire: 'Place all 11 Fire tokens or capture <strong>Kaijom</strong>',
+  air: 'Place all 11 Fire tokens or capture <strong>Kaijom</strong>',
+  aeterna: '',
 };
 
 const ELEMENTAL_NAMES: Record<ElementalType, string> = {
@@ -18,6 +45,7 @@ const ELEMENTAL_NAMES: Record<ElementalType, string> = {
   water: 'Nitsuji',
   fire: 'Krakatoa',
   aeterna: 'Aeterna',
+  air: 'Aethora',
 };
 
 const ELEMENTAL_LABELS: Record<ElementalType, string> = {
@@ -25,13 +53,15 @@ const ELEMENTAL_LABELS: Record<ElementalType, string> = {
   water: 'Water',
   fire: 'Fire',
   aeterna: 'The Island',
+  air: 'Air',
 };
 
 const WIN_CONDITIONS: Record<ElementalType, string> = {
   earth: 'Catch <strong>Nitsuji</strong> or 3 Forests on board',
   water: 'Catch <strong>Krakatoa</strong> or trap Fire',
-  fire: 'Catch <strong>Kaijom</strong> or place all 12 Fire tokens',
+  fire: 'Catch <strong>Kaijom</strong> or place all 11 Fire tokens',
   aeterna: 'Balance all powers or exhaust the deck',
+  air: 'Place all 11 Fire tokens',
 };
 
 const AVATAR_IMAGES: Record<ElementalType, string> = {
@@ -39,6 +69,7 @@ const AVATAR_IMAGES: Record<ElementalType, string> = {
   water: 'assets/characters/elementals_illustration (water).png',
   fire: 'assets/characters/elementals_illustration (fire).png',
   aeterna: 'assets/characters/elementals_illustration (aeterna).png',
+  air: 'assets/characters/elementals_illustration (air).png',
 };
 
 const CARD_IMAGES: Record<ElementalType, string> = {
@@ -46,6 +77,7 @@ const CARD_IMAGES: Record<ElementalType, string> = {
   water: 'assets/nitsuji.png',
   fire: 'assets/krakatoa.png',
   aeterna: 'assets/aeterna.png',
+  air: 'assets/aethora.png',
 };
 
 export class PlayerPanel {
@@ -61,7 +93,12 @@ export class PlayerPanel {
       const isActive = type === currentPlayer;
       // In multiplayer, "Hunts You" is relative to localPlayer; in hotseat, relative to currentPlayer
       const myType = state.localPlayer ?? currentPlayer;
-      const isHunting = HUNT_CHAIN[type] !== null && HUNT_CHAIN[type] === myType;
+      const hunts = state.isTeams ? TEAM_HUNT_CHAIN[type] : HUNT_CHAIN[type];
+      const isHunting = hunts !== null && hunts === myType;
+      const teamTag = state.isTeams ? ` · ${TEAM_NAMES[type]}` : '';
+      const winText = type === 'aeterna' ? this.getAeternaWinText(state)
+        : state.isTeams ? TEAM_WIN_CONDITIONS[type]
+        : WIN_CONDITIONS[type];
 
       return `
         <div class="player-card theme-${type}${isActive ? ' active-turn' : ''}">
@@ -71,16 +108,16 @@ export class PlayerPanel {
             </div>
             <div class="player-info">
               <div class="player-elemental-name">${ELEMENTAL_NAMES[type]}</div>
-              <div class="player-username">${ELEMENTAL_LABELS[type]}${isHunting ? ' <span class="player-hunt-badge"><span class="material-icons">gps_fixed</span> Hunts You</span>' : ''}</div>
+              <div class="player-username">${ELEMENTAL_LABELS[type]}${teamTag}${isHunting ? ' <span class="player-hunt-badge"><span class="material-icons">gps_fixed</span> Hunts You</span>' : ''}</div>
             </div>
           </div>
           <div class="player-card-body">
             <div class="win-condition">
               <span class="material-icons">emoji_events</span>
-              <span class="win-condition-text">${type === 'aeterna' ? this.getAeternaWinText(state) : WIN_CONDITIONS[type]}</span>
+              <span class="win-condition-text">${winText}</span>
             </div>
             <div class="token-supply">
-              ${this.renderSupply(player.supplies, type)}
+              ${type === 'air' ? this.renderAirStatus(state) : this.renderSupply(player.supplies, type)}
             </div>
             ${type === 'aeterna' ? this.renderPowerTrack(state) : ''}
             <div class="action-markers">
@@ -171,6 +208,15 @@ export class PlayerPanel {
     `;
   }
 
+  private renderAirStatus(state: GameState): string {
+    const wind = WIND_DIRECTIONS[state.windDir];
+    return `
+      <div class="token-chip">${wind.arrow} Wind: ${wind.name}</div>
+      <div class="token-chip">${state.airHexes.length} / 2 Meeples</div>
+      ${state.tempestBarrier ? '<div class="token-chip"><span class="bonus-movement" style="color: var(--air-primary); margin-left: 0;">Tempest Barrier active</span></div>' : ''}
+    `;
+  }
+
   private renderSupply(supplies: Record<string, number>, type: ElementalType): string {
     const chips: string[] = [];
     for (const [token, count] of Object.entries(supplies)) {
@@ -193,7 +239,7 @@ export class PlayerPanel {
     switch (token) {
       case 'mountain': return 4;
       case 'forest': return 3;
-      case 'fire': return 12;
+      case 'fire': return 11;
       case 'lake': return 5;
       case 'fog': return 2;
       case 'ocean': return 2;

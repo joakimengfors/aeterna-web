@@ -2,7 +2,7 @@
 // Aeterna Game State
 // ========================================
 
-import type { ElementalType, HexId, HexState, PlayerState, Phase, ActionId, GameEvent, TokenType } from './types';
+import type { ElementalType, HexId, HexState, PlayerState, Phase, ActionId, GameEvent, TokenType, GameMode } from './types';
 import { ALL_HEX_IDS, getNeighbors } from './HexGrid';
 import { SpecialAbilityDeck } from './SpecialAbilityDeck';
 
@@ -27,18 +27,39 @@ export class GameState {
   pendingForcedMove: { player: ElementalType; validTargets: HexId[] } | null = null;
   pendingFogMove = false; // true when Water moved (not teleported) and fogs need moving
 
-  constructor(playerCount = 3) {
-    this.playerCount = playerCount;
-    if (playerCount === 4) {
+  // --- 2v2 variant (Water + Earth vs Fire + Air) ---
+  mode: GameMode = 'standard';
+  /** Hexes holding Aethora's meeples (1, or 2 after Wind Shear / Gale-force Wind). Air is not stored in HexState.elemental. */
+  airHexes: HexId[] = [];
+  /** Compass: index into WIND_DIRECTIONS. */
+  windDir = 3;
+  /** Tempest Barrier: Water and Earth cannot enter Air's hexes until Air's next turn. */
+  tempestBarrier = false;
+  /** Hex the current player's elemental occupied when their turn began. */
+  turnStartHex: HexId | null = null;
+
+  constructor(playerCount = 3, mode: GameMode = 'standard') {
+    this.mode = mode;
+    this.playerCount = mode === 'teams' ? 4 : playerCount;
+    if (mode === 'teams') {
+      // Teams alternate turns
+      this.turnOrder = ['earth', 'fire', 'water', 'air'];
+    } else if (playerCount === 4) {
       this.turnOrder = ['earth', 'water', 'fire', 'aeterna'];
     }
-    this.specialDeck = new SpecialAbilityDeck(playerCount === 4);
+    this.specialDeck = new SpecialAbilityDeck(this.is4Player);
     this.initBoard();
     this.setupScenario1();
+    this.turnStartHex = this.getPlayer(this.currentPlayer).hexId;
   }
 
+  /** 4-player free-for-all with Aeterna (not the 2v2 variant). */
   get is4Player(): boolean {
-    return this.playerCount === 4;
+    return this.playerCount === 4 && this.mode !== 'teams';
+  }
+
+  get isTeams(): boolean {
+    return this.mode === 'teams';
   }
 
   private initBoard() {
@@ -71,7 +92,7 @@ export class GameState {
       type: 'fire',
       hexId: 36,
       actionMarker: null,
-      supplies: { fire: 11 },
+      supplies: { fire: 10 }, // 11 Fire tokens in total: 1 starts on the board
     });
     this.setElementalOnHex(36, 'fire');
 
@@ -92,7 +113,19 @@ export class GameState {
       });
     }
 
-    this.addLog(`Game started. Scenario 1. ${this.is4Player ? '4-player mode.' : ''}`);
+    // Air / Aethora (2v2 only). Air does not block hexes, so it lives in airHexes rather than HexState.elemental.
+    if (this.isTeams) {
+      this.players.set('air', {
+        type: 'air',
+        hexId: 12,
+        actionMarker: null,
+        supplies: {},
+      });
+      this.airHexes = [12];
+      this.windDir = 3; // South-West
+    }
+
+    this.addLog(`Game started. Scenario 1. ${this.is4Player ? '4-player mode.' : ''}${this.isTeams ? '2v2: Water + Earth vs Fire + Air.' : ''}`);
   }
 
   get currentPlayer(): ElementalType {
@@ -110,6 +143,11 @@ export class GameState {
   // --- Board manipulation ---
 
   setElementalOnHex(hexId: HexId, type: ElementalType) {
+    if (type === 'air') {
+      // Moves Air's primary meeple; Air never occupies HexState.elemental
+      this.setAirHexes([hexId, ...this.airHexes.slice(1)]);
+      return;
+    }
     // Clear old position
     for (const [id, hex] of this.board) {
       if (hex.elemental === type) {
@@ -118,6 +156,22 @@ export class GameState {
     }
     this.getHex(hexId).elemental = type;
     this.getPlayer(type).hexId = hexId;
+  }
+
+  /** Set the hexes of Aethora's meeples (1 or 2). */
+  setAirHexes(hexes: HexId[]) {
+    this.airHexes = [...hexes];
+    const air = this.players.get('air');
+    if (air && hexes.length > 0) air.hexId = hexes[0];
+  }
+
+  isAirHex(hexId: HexId): boolean {
+    return this.airHexes.includes(hexId);
+  }
+
+  /** Tempest Barrier: true if Water and Earth are currently barred from this hex. */
+  barrierBlocks(hexId: HexId): boolean {
+    return this.isTeams && this.tempestBarrier && this.airHexes.includes(hexId);
   }
 
   setStoneMinion(hexId: HexId) {
@@ -231,6 +285,9 @@ export class GameState {
     this.sotUsed = false;
     this.pendingForcedMove = null;
     this.pendingFogMove = false;
+    // Tempest Barrier lasts until Air's next turn
+    if (this.currentPlayer === 'air') this.tempestBarrier = false;
+    this.turnStartHex = this.getPlayer(this.currentPlayer).hexId;
   }
 
   addLog(description: string) {
@@ -272,6 +329,11 @@ export class GameState {
       sotUsed: state.sotUsed,
       pendingForcedMove: state.pendingForcedMove,
       pendingFogMove: state.pendingFogMove,
+      mode: state.mode,
+      airHexes: [...state.airHexes],
+      windDir: state.windDir,
+      tempestBarrier: state.tempestBarrier,
+      turnStartHex: state.turnStartHex,
     };
   }
 
@@ -291,7 +353,12 @@ export class GameState {
     gs.currentPlayerIndex = data.currentPlayerIndex;
     gs.turnNumber = data.turnNumber;
     gs.phase = data.phase;
-    gs.specialDeck = new SpecialAbilityDeck(gs.playerCount === 4);
+    gs.mode = data.mode ?? 'standard';
+    gs.airHexes = [...(data.airHexes || [])];
+    gs.windDir = data.windDir ?? 3;
+    gs.tempestBarrier = data.tempestBarrier || false;
+    gs.turnStartHex = data.turnStartHex ?? null;
+    gs.specialDeck = new SpecialAbilityDeck(gs.is4Player);
     gs.specialDeck.deck = data.specialDeck.deck.map((c: any) => ({ ...c }));
     gs.specialDeck.discard = data.specialDeck.discard.map((c: any) => ({ ...c }));
     gs.log = [...data.log];
@@ -339,6 +406,11 @@ export class GameState {
     gs.sotUsed = this.sotUsed;
     gs.pendingForcedMove = this.pendingForcedMove ? { ...this.pendingForcedMove, validTargets: [...this.pendingForcedMove.validTargets] } : null;
     gs.pendingFogMove = this.pendingFogMove;
+    gs.mode = this.mode;
+    gs.airHexes = [...this.airHexes];
+    gs.windDir = this.windDir;
+    gs.tempestBarrier = this.tempestBarrier;
+    gs.turnStartHex = this.turnStartHex;
     gs.localPlayer = this.localPlayer;
     return gs;
   }

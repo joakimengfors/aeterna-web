@@ -268,3 +268,29 @@ export function getLineHexes(from: HexId, range: number): { direction: HexCoord;
 export function hexIdFromAxial(q: number, r: number): HexId | undefined {
   return axialToId.get(`${q},${r}`);
 }
+
+// ----------------------------------------
+// Wind directions (2v2 variant, Air's compass)
+// ----------------------------------------
+// Clockwise from north-east. `angle` is screen degrees (0 = east, clockwise) for drawing arrows.
+export const WIND_DIRECTIONS: { q: number; r: number; name: string; arrow: string; angle: number }[] = [
+  { q: 1, r: -1, name: 'North-East', arrow: '↗', angle: -60 },
+  { q: 1, r: 0, name: 'East', arrow: '→', angle: 0 },
+  { q: 0, r: 1, name: 'South-East', arrow: '↘', angle: 60 },
+  { q: -1, r: 1, name: 'South-West', arrow: '↙', angle: 120 },
+  { q: -1, r: 0, name: 'West', arrow: '←', angle: 180 },
+  { q: 0, r: -1, name: 'North-West', arrow: '↖', angle: 240 },
+];
+
+/** Hexes in a straight line from `from` (exclusive) in wind direction `dir`, up to `range` hexes. Stops at the board edge. */
+export function getHexesInDirection(from: HexId, dir: number, range: number): HexId[] {
+  const d = WIND_DIRECTIONS[dir];
+  const ac = HEX_AXIAL[from];
+  const hexes: HexId[] = [];
+  for (let i = 1; i <= range; i++) {
+    const id = axialToId.get(`${ac.q + d.q * i},${ac.r + d.r * i}`);
+    if (id === undefined) break;
+    hexes.push(id);
+  }
+  return hexes;
+}

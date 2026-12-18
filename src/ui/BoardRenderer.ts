@@ -4,7 +4,7 @@
 
 import type { GameState } from '../game/GameState';
 import type { HexId, ElementalType, TokenType } from '../game/types';
-import { ALL_HEX_IDS, getPixelPos, isShore } from '../game/HexGrid';
+import { ALL_HEX_IDS, getPixelPos, isShore, WIND_DIRECTIONS } from '../game/HexGrid';
 import { ThreeOverlay } from './ThreeOverlay';
 
 const HEX_POINTS = '0,-45.5 39.4,-22.7 39.4,22.7 0,45.5 -39.4,22.7 -39.4,-22.8';
@@ -23,6 +23,7 @@ const ELEMENTAL_IMAGES: Record<ElementalType, string> = {
   water: 'assets/meeples/water-elemental.png',
   fire: 'assets/meeples/fire-elemental.png',
   aeterna: 'assets/meeples/earth-elemental.png', // no standee
+  air: 'assets/meeples/air-elemental.png',
 };
 
 const ELEMENTAL_NAMES: Record<ElementalType, string> = {
@@ -30,6 +31,7 @@ const ELEMENTAL_NAMES: Record<ElementalType, string> = {
   water: 'NITSUJI',
   fire: 'KRAKATOA',
   aeterna: 'AETERNA',
+  air: 'AETHORA',
 };
 
 export class BoardRenderer {
@@ -268,6 +270,7 @@ export class BoardRenderer {
       water: { primary: '#29b6f6', glow: 'rgba(41, 182, 246, 0.5)' },
       fire: { primary: '#ff7043', glow: 'rgba(255, 112, 67, 0.5)' },
       aeterna: { primary: '#c9a84c', glow: 'rgba(201, 168, 76, 0.5)' },
+      air: { primary: '#5eead4', glow: 'rgba(94, 234, 212, 0.5)' },
     };
 
     // Standees are inside a foreignObject matching the SVG viewBox (628x700),
@@ -341,6 +344,95 @@ export class BoardRenderer {
         this.standeeContainer.appendChild(el);
       }
     }
+
+    this.renderAir(state);
+  }
+
+  /** 2v2 variant: Aethora's meeples, wind arrows, Tempest Barrier rings and the compass widget. */
+  private renderAir(state: GameState) {
+    let compass = this.container.querySelector('.wind-compass') as HTMLElement | null;
+    if (!state.isTeams) {
+      compass?.remove();
+      return;
+    }
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const AIR_COLOR = '#5eead4';
+    const AIR_GLOW = 'rgba(94, 234, 212, 0.5)';
+    const wind = WIND_DIRECTIONS[state.windDir];
+
+    // Compass (flat HTML, not tilted with the board)
+    if (!compass) {
+      compass = document.createElement('div');
+      compass.className = 'wind-compass';
+      this.container.appendChild(compass);
+    }
+    compass.innerHTML = `
+      <div class="wind-compass-label">Wind</div>
+      <svg class="wind-compass-rose" viewBox="-50 -50 100 100">
+        <circle r="44" fill="rgba(10, 22, 40, 0.85)" stroke="${AIR_COLOR}" stroke-width="2"/>
+        ${WIND_DIRECTIONS.map(d => `<line x1="34" y1="0" x2="42" y2="0" stroke="${AIR_COLOR}" stroke-width="2" opacity="0.5" transform="rotate(${d.angle})"/>`).join('')}
+        <g transform="rotate(${wind.angle})">
+          <path d="M -26 0 L 14 0" stroke="${AIR_COLOR}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 32 0 L 10 -12 L 10 12 Z" fill="${AIR_COLOR}"/>
+        </g>
+      </svg>
+      <div class="wind-compass-dir">${wind.name}</div>
+    `;
+
+    state.airHexes.forEach((hexId, i) => {
+      const pos = getPixelPos(hexId);
+      const hex = state.getHex(hexId);
+      const twin = state.airHexes.filter(h => h === hexId).length > 1;
+      // Air shares hexes with other pieces: nudge sideways so both stay visible
+      const shares = !!hex.elemental || hex.stoneMinion;
+      const dx = shares ? (i === 0 ? 20 : -20) : twin ? (i === 0 ? 12 : -12) : 0;
+
+      const shadow = document.createElementNS(NS, 'ellipse');
+      shadow.setAttribute('cx', String(pos.x + dx));
+      shadow.setAttribute('cy', String(pos.y + 8));
+      shadow.setAttribute('rx', '16');
+      shadow.setAttribute('ry', '7');
+      shadow.setAttribute('fill', 'rgba(0,0,0,0.35)');
+      shadow.style.pointerEvents = 'none';
+      this.standeeLayer.appendChild(shadow);
+
+      // Wind arrow at the hex edge, pointing downwind
+      const arrow = document.createElementNS(NS, 'path');
+      arrow.setAttribute('d', 'M 37 0 L 25 -7 L 25 7 Z');
+      arrow.setAttribute('fill', AIR_COLOR);
+      arrow.setAttribute('transform', `translate(${pos.x},${pos.y}) rotate(${wind.angle})`);
+      arrow.style.pointerEvents = 'none';
+      this.standeeLayer.appendChild(arrow);
+
+      // Tempest Barrier ring
+      if (state.tempestBarrier) {
+        const ring = document.createElementNS(NS, 'polygon');
+        ring.setAttribute('points', HEX_POINTS);
+        ring.setAttribute('transform', `translate(${pos.x},${pos.y}) scale(0.9)`);
+        ring.setAttribute('fill', 'rgba(94, 234, 212, 0.12)');
+        ring.setAttribute('stroke', AIR_COLOR);
+        ring.setAttribute('stroke-width', '4');
+        ring.setAttribute('stroke-dasharray', '8 5');
+        ring.classList.add('tempest-ring');
+        ring.style.pointerEvents = 'none';
+        this.standeeLayer.appendChild(ring);
+      }
+
+      const el = document.createElement('div');
+      el.className = 'standee-3d standee-air';
+      el.setAttribute('data-hex', String(hexId));
+      el.style.left = `${((pos.x + dx) / 628) * 100}%`;
+      el.style.top = `${(pos.y / 700) * 100}%`;
+      el.innerHTML = `
+        <div class="standee-figure standee-figure-air">
+          <img src="${ELEMENTAL_IMAGES.air}" alt="${ELEMENTAL_NAMES.air}">
+          <div class="standee-border" style="--standee-color: ${AIR_COLOR}; --standee-glow: ${AIR_GLOW};"></div>
+        </div>
+        <div class="standee-name-tag" style="--standee-color: ${AIR_COLOR};">${ELEMENTAL_NAMES.air}</div>
+      `;
+      this.standeeContainer.appendChild(el);
+    });
   }
 
   // ==========================================
@@ -401,7 +493,7 @@ export class BoardRenderer {
    * Animate a standee (elemental or minion) along a path of hex IDs.
    * Returns a promise that resolves when the animation is complete.
    */
-  animateStandee(type: ElementalType | 'minion', path: HexId[]): Promise<void> {
+  animateStandee(type: ElementalType | 'minion', path: HexId[], fromOrigin = false): Promise<void> {
     if (path.length === 0) return Promise.resolve();
     // Skip animation when tab is hidden (rAF is paused, would block game flow)
     if (document.hidden) return Promise.resolve();
@@ -414,8 +506,17 @@ export class BoardRenderer {
       return this.threeOverlay.animateAlongPath(type, path);
     }
 
-    const selector = type === 'minion' ? '.standee-minion' : `.standee-${type}`;
-    const el = this.standeeContainer.querySelector(selector) as HTMLElement | null;
+    let el: HTMLElement | null;
+    if (type === 'air') {
+      // Air has up to two meeples: pick the one on the path. After a local render the meeple
+      // already sits on the destination; during remote playback it is still on the origin.
+      const hex = fromOrigin ? path[0] : path[path.length - 1];
+      const matches = this.standeeContainer.querySelectorAll(`.standee-air[data-hex="${hex}"]`);
+      el = (matches[matches.length - 1] as HTMLElement | undefined) ?? null;
+    } else {
+      const selector = type === 'minion' ? '.standee-minion' : `.standee-${type}`;
+      el = this.standeeContainer.querySelector(selector) as HTMLElement | null;
+    }
     if (!el) return Promise.resolve();
 
     const positions = path.map(hexId => {

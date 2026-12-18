@@ -14,6 +14,7 @@ const ELEMENTAL_NAMES: Record<ElementalType, string> = {
   water: 'Nitsuji',
   fire: 'Krakatoa',
   aeterna: 'Aeterna',
+  air: 'Aethora',
 };
 
 const AVATAR_IMAGES: Record<ElementalType, string> = {
@@ -21,6 +22,7 @@ const AVATAR_IMAGES: Record<ElementalType, string> = {
   water: 'assets/characters/elementals_illustration (water).png',
   fire: 'assets/characters/elementals_illustration (fire).png',
   aeterna: 'assets/characters/elementals_illustration (aeterna).png',
+  air: 'assets/characters/elementals_illustration (air).png',
 };
 
 const MEEPLE_IMAGES: Record<ElementalType, string> = {
@@ -28,6 +30,7 @@ const MEEPLE_IMAGES: Record<ElementalType, string> = {
   water: 'assets/meeples/water-elemental.png',
   fire: 'assets/meeples/fire-elemental.png',
   aeterna: 'assets/characters/elementals_illustration (aeterna).png',
+  air: 'assets/meeples/air-elemental.png',
 };
 
 const SOT_HTML: Record<ElementalType, string> = {
@@ -35,6 +38,7 @@ const SOT_HTML: Record<ElementalType, string> = {
   water: 'Move <img class="token-inline" src="assets/meeples/water-elemental.png"> up to 1 hex <span class="or-text">or</span> teleport to any hex containing a <img class="token-inline" src="assets/tokens/lake-token.png"> or <img class="token-inline" src="assets/tokens/fog.png">.',
   fire: 'Place a <img class="token-inline" src="assets/tokens/fire-token.png"> under you <span class="or-text">or</span> place a <img class="token-inline" src="assets/tokens/fire-token.png"> on an empty hex next to an existing <img class="token-inline" src="assets/tokens/fire-token.png">.',
   aeterna: 'Duplicate a token on the board — pick a token, then choose an empty hex within 2 range.',
+  air: 'Remove all but one <img class="token-inline" src="assets/meeples/air-elemental.png" alt="Aethora">. Then move the compass <span class="or-text">or</span> spread 1 <img class="token-inline" src="assets/tokens/fire-token.png"> in the direction of the wind.',
 };
 
 // Rich HTML descriptions for action cards (with inline token/meeple images)
@@ -55,6 +59,10 @@ const ACTION_HTML: Record<string, string> = {
   'ash-to-lush': 'Place a <img class="token-inline" src="assets/tokens/fire-token.png"> from Fire\'s supply on an empty hex. If supply empty, move an existing <img class="token-inline" src="assets/tokens/fire-token.png">.',
   'bark-and-bough': 'Place a <img class="token-inline" src="assets/tokens/forest-token.png"> from Earth\'s supply on an empty hex. If supply empty, move an existing <img class="token-inline" src="assets/tokens/forest-token.png">.',
   'aeternas-favor': 'Remove the action cooldown from one Elemental\'s ability.',
+  'wind-shear': 'Add a second <img class="meeple-inline" src="assets/meeples/air-elemental.png"> to your hex, then move each of them up to 3 hexes.',
+  'tempest-barrier': '<img class="meeple-inline" src="assets/meeples/air-elemental.png"> up to 1 hex.<br><br>Block <img class="meeple-inline" src="assets/meeples/water-elemental.png"> &amp; <img class="meeple-inline" src="assets/meeples/earth-elemental.png"> from entering your hex until your next turn.',
+  'gale-force': 'Add a second <img class="meeple-inline" src="assets/meeples/air-elemental.png"> to your hex, then move one up to 4 hexes in the direction of the wind.',
+  'change-bearing': 'Move all <img class="token-inline" src="assets/tokens/fog.png"> up to 2 hexes in the direction of the wind.',
 };
 
 // Ability icon sprites: { image, backgroundPosition }

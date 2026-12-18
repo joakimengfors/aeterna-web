@@ -6,7 +6,7 @@
 
 import type { GameState } from './GameState';
 import type { ActionId, ElementalType, HexId, TokenType } from './types';
-import { getNeighbors, isShore, getReachableHexes, getLinePath, getLineHexes, hexDistance, isStraightLine } from './HexGrid';
+import { getNeighbors, isShore, getReachableHexes, getLinePath, getLineHexes, hexDistance, isStraightLine, getHexesInDirection, WIND_DIRECTIONS } from './HexGrid';
 import { checkWinConditions, isTrapped } from './WinChecker';
 
 export interface ActionStep {
@@ -18,6 +18,9 @@ export interface ActionStep {
 }
 
 export class ActionExecutor {
+  /** Set when an Air action or a wind ride pushed an elemental (for UI animation). */
+  lastAirPush: { type: ElementalType; from: HexId; to: HexId } | null = null;
+
   constructor(private state: GameState) {}
 
   // ==========================================
@@ -31,6 +34,7 @@ export class ActionExecutor {
       case 'water': return this.getWaterSOTTargets();
       case 'fire': return this.getFireSOTTargets();
       case 'aeterna': return this.getAeternaSOTSourceTargets();
+      case 'air': return this.getAirSpreadTargets();
     }
   }
 
@@ -39,7 +43,9 @@ export class ActionExecutor {
     if (minionHex === null) return [];
     const neighbors = getNeighbors(minionHex);
     const earthHex = this.state.getPlayer('earth').hexId;
-    return neighbors.filter(n => n !== earthHex && !this.state.isOceanHex(n));
+    // 2v2: the Stone Minion cannot step onto its teammate Water
+    const waterHex = this.state.isTeams ? this.state.getPlayer('water').hexId : null;
+    return neighbors.filter(n => n !== earthHex && n !== waterHex && !this.state.isOceanHex(n));
   }
 
   private getWaterSOTTargets(): HexId[] {
@@ -56,7 +62,7 @@ export class ActionExecutor {
     for (const [id, hex] of this.state.board) {
       if (id === water.hexId) continue;
       if (hex.tokens.includes('lake') || hex.tokens.includes('fog')) {
-        if (!hex.tokens.includes('mountain') && !hex.tokens.includes('ocean') && !hex.stoneMinion) {
+        if (!hex.tokens.includes('mountain') && !hex.tokens.includes('ocean') && !hex.stoneMinion && !this.teamBlocksWater(id)) {
           targets.add(id);
         }
       }
@@ -80,7 +86,7 @@ export class ActionExecutor {
         for (const n of getNeighbors(id)) {
           const nHex = this.state.getHex(n);
           const nonFogTokens = nHex.tokens.filter(t => t !== 'fog');
-          if (nonFogTokens.length === 0 && !nHex.stoneMinion) {
+          if (nonFogTokens.length === 0 && !nHex.stoneMinion && !nHex.elemental) {
             targets.push(n);
           }
         }
@@ -97,6 +103,7 @@ export class ActionExecutor {
       case 'water': this.executeWaterSOT(targetHex); break;
       case 'fire': this.executeFireSOT(targetHex); break;
       case 'aeterna': break; // Aeterna SOT is 2-step, handled via executeAeternaSOT
+      case 'air': this.executeAirSpread(targetHex); break;
     }
     this.state.sotUsed = true;
 
@@ -184,6 +191,11 @@ export class ActionExecutor {
       case 'ash-to-lush': return this.getAshToLushTargets();
       case 'bark-and-bough': return this.getBarkAndBoughTargets();
       case 'aeternas-favor': return []; // Dialog-based, no hex targeting
+      // Air
+      case 'wind-shear': return this.getAirMoveTargets(this.state.airHexes[0], 3);
+      case 'tempest-barrier': return this.getAirMoveTargets(this.state.airHexes[0], 1);
+      case 'gale-force': return this.getGaleForceTargets();
+      case 'change-bearing': return this.getFogTokenHexes();
       // Special
       case 'special': return [];
       default: return [];
@@ -194,7 +206,7 @@ export class ActionExecutor {
   executeAction(actionId: ActionId, targets: HexId[]): string {
     switch (actionId) {
       case 'uproot': return this.executeUproot(targets[0]);
-      case 'raise-mountain': return this.executeRaiseMountain(targets[0], targets[1]);
+      case 'raise-mountain': return this.executeRaiseMountain(targets[0], targets[1], targets[2]);
       case 'landslide': return this.executeLandslide(targets[0], targets[1]);
       case 'sprout': return this.executeSprout(targets[0]);
       case 'mosey': return this.executeMosey(targets[0]);
@@ -210,6 +222,11 @@ export class ActionExecutor {
       case 'ash-to-lush': return this.executeAshToLush(targets);
       case 'bark-and-bough': return this.executeBarkAndBough(targets);
       case 'aeternas-favor': return ''; // Handled via executeAeternasFavor
+      // Air
+      case 'wind-shear': return this.executeWindShear(targets[0], targets[1]);
+      case 'tempest-barrier': return this.executeTempestBarrier(targets[0]);
+      case 'gale-force': return this.executeGaleForce(targets[0]);
+      case 'change-bearing': return 'Change Bearing'; // Fog moves are applied interactively via moveFog
       default: return '';
     }
   }
@@ -256,20 +273,22 @@ export class ActionExecutor {
     return targets;
   }
 
-  /** After moving, get valid hexes to place a Mountain */
+  /** True when every Mountain is on the board, so Raise Mountain moves one instead of placing. */
+  allMountainsPlaced(): boolean {
+    return (this.state.getPlayer('earth').supplies.mountain ?? 0) <= 0;
+  }
+
+  /**
+   * Raise Mountain, place step. With Mountains in supply: empty hexes to place on.
+   * With all Mountains on the board: the Mountains that can be picked up (then see getRaiseMountainMoveDests).
+   */
   getRaiseMountainPlaceTargets(): HexId[] {
     const targets: HexId[] = [];
-    const mountainsOnBoard = this.state.countTokensOnBoard('mountain');
-
-    if (mountainsOnBoard < 4) {
-      // Place on any empty hex
-      for (const [id, hex] of this.state.board) {
-        if (this.state.isHexEmpty(id) && !hex.elemental && !hex.stoneMinion) {
-          targets.push(id);
-        }
+    if (!this.allMountainsPlaced()) {
+      for (const [id] of this.state.board) {
+        if (this.state.isHexEmpty(id) && !this.state.isOceanHex(id)) targets.push(id);
       }
     } else {
-      // Move an existing mountain: return all mountain hexes as source selection
       for (const [id, hex] of this.state.board) {
         if (hex.tokens.includes('mountain')) targets.push(id);
       }
@@ -277,28 +296,41 @@ export class ActionExecutor {
     return targets;
   }
 
-  private executeRaiseMountain(moveTarget: HexId, placeTarget: HexId): string {
+  /** Raise Mountain with all Mountains placed: empty hexes the picked-up Mountain can go to. */
+  getRaiseMountainMoveDests(sourceHex: HexId): HexId[] {
+    const targets: HexId[] = [];
+    for (const [id] of this.state.board) {
+      if (id !== sourceHex && this.state.isHexEmpty(id) && !this.state.isOceanHex(id)) targets.push(id);
+    }
+    return targets;
+  }
+
+  /** Raise Mountain, move step: move Earth (no-op if staying). */
+  raiseMountainMove(targetHex: HexId) {
     const earth = this.state.getPlayer('earth');
-    const oldHex = earth.hexId;
+    if (targetHex === earth.hexId) return;
+    this.handleEarthConversion(targetHex);
+    this.state.setElementalOnHex(targetHex, 'earth');
+  }
 
-    // Move
-    if (moveTarget !== oldHex) {
-      this.handleEarthConversion(moveTarget);
-      this.state.setElementalOnHex(moveTarget, 'earth');
+  /** Raise Mountain, place step: place from supply, or move an existing Mountain (`fromHex`) when all are out. */
+  raiseMountainPlace(targetHex: HexId, fromHex?: HexId) {
+    if (fromHex !== undefined) {
+      this.state.removeToken(fromHex, 'mountain');
+      this.state.addToken(targetHex, 'mountain');
+    } else if (this.state.takeFromSupply('earth', 'mountain')) {
+      this.state.addToken(targetHex, 'mountain');
     }
+  }
 
-    // Place mountain
-    const mountainsOnBoard = this.state.countTokensOnBoard('mountain');
-    if (mountainsOnBoard >= 4) {
-      // Move existing mountain - placeTarget is the source to pick up
-      // For simplicity in MVP, we pick up from placeTarget and need a second target for placement
-      // This will be handled by the UI as a two-step
-    } else {
-      if (this.state.takeFromSupply('earth', 'mountain')) {
-        this.state.addToken(placeTarget, 'mountain');
-      }
+  /** targets: [moveHex, placeHex] or, with all Mountains placed, [moveHex, fromHex, toHex]. */
+  private executeRaiseMountain(moveTarget: HexId, placeTarget: HexId, toHex?: HexId): string {
+    this.raiseMountainMove(moveTarget);
+    if (toHex !== undefined) {
+      this.raiseMountainPlace(toHex, placeTarget);
+      return `Raise Mountain — moved a Mountain from hex ${placeTarget} to hex ${toHex}`;
     }
-
+    this.raiseMountainPlace(placeTarget);
     return `Raise Mountain — placed Mountain on hex ${placeTarget}`;
   }
 
@@ -431,24 +463,54 @@ export class ActionExecutor {
 
     if (supply > 0) {
       // Place on empty hexes within 3 hexes
-      for (const [id, hex] of this.state.board) {
-        if (hexDistance(water.hexId, id) <= 3 && this.state.isHexEmpty(id)) {
+      for (const [id] of this.state.board) {
+        if (hexDistance(water.hexId, id) <= 3 && this.state.isHexEmpty(id) && !this.state.isOceanHex(id)) {
           targets.push(id);
         }
       }
     } else {
-      // Move existing lakes
+      // Supply empty: pick up Lakes already on the board (see getConjureMoveDests)
       for (const [id, hex] of this.state.board) {
-        if (hex.tokens.includes('lake')) targets.push(id);
+        if (hex.tokens.includes('lake') && this.getConjureMoveDests(id).length > 0) targets.push(id);
       }
     }
     return targets;
   }
 
+  /** Conjure Lakes with an empty supply: empty hexes within 3 of Water a Lake on `sourceHex` can move to. */
+  getConjureMoveDests(sourceHex: HexId): HexId[] {
+    const water = this.state.getPlayer('water');
+    const targets: HexId[] = [];
+    for (const [id] of this.state.board) {
+      if (id === sourceHex) continue;
+      if (hexDistance(water.hexId, id) <= 3 && this.state.isHexEmpty(id) && !this.state.isOceanHex(id)) targets.push(id);
+    }
+    return targets;
+  }
+
+  /** Move a Lake (Conjure Lakes with an empty supply). Fog on the hex stays where it is. */
+  moveLake(fromHex: HexId, toHex: HexId) {
+    this.state.removeToken(fromHex, 'lake');
+    this.state.addToken(toHex, 'lake');
+  }
+
+  /**
+   * targets: up to 2 hexes to place Lakes on, or, with an empty supply,
+   * [from1, to1, from2?, to2?] pairs of Lakes to move.
+   */
   private executeConjure(targets: HexId[]): string {
     const water = this.state.getPlayer('water');
-    const placed: HexId[] = [];
 
+    if ((water.supplies.lake ?? 0) <= 0) {
+      const moved: string[] = [];
+      for (let i = 0; i + 1 < targets.length && i < 4; i += 2) {
+        this.moveLake(targets[i], targets[i + 1]);
+        moved.push(`${targets[i]}→${targets[i + 1]}`);
+      }
+      return `Conjure Lakes — moved Lake${moved.length > 1 ? 's' : ''} ${moved.join(', ')}`;
+    }
+
+    const placed: HexId[] = [];
     for (const hex of targets.slice(0, 2)) {
       if (this.state.takeFromSupply('water', 'lake')) {
         this.state.addToken(hex, 'lake');
@@ -473,7 +535,7 @@ export class ActionExecutor {
     const targets: HexId[] = [];
     for (const [id] of this.state.board) {
       if (id === water.hexId) continue;
-      if (isShore(id) && this.state.isHexEmpty(id)) {
+      if (isShore(id) && this.state.isHexEmpty(id) && !this.teamBlocksWater(id)) {
         targets.push(id);
       }
     }
@@ -490,7 +552,7 @@ export class ActionExecutor {
     // Find all fog token locations
     const targets: HexId[] = [];
     for (const [id, hex] of this.state.board) {
-      if (hex.tokens.includes('fog')) targets.push(id);
+      if (hex.tokens.includes('fog') && !this.teamBlocksWater(id)) targets.push(id);
     }
     return targets;
   }
@@ -603,6 +665,7 @@ export class ActionExecutor {
           if (nHex.tokens.includes('mountain') || nHex.tokens.includes('lake')) continue;
           if (nHex.tokens.includes('fire')) continue; // already has fire
           const nonFog = nHex.tokens.filter(t => t !== 'fog');
+          if (nHex.elemental && nHex.elemental !== 'earth' && nHex.elemental !== 'fire') continue; // only Earth's hex may be set alight
           if (nonFog.length === 0 || nHex.tokens.includes('forest')) {
             targets.push(n);
           }
@@ -741,8 +804,10 @@ export class ActionExecutor {
         // Place fire on empty hexes, skip non-empty
         return hexes.filter(h => {
           const hex = this.state.getHex(h);
-          const nonFog = hex.tokens.filter(t => t !== 'fog');
-          return nonFog.length === 0 && !hex.stoneMinion;
+          if (hex.stoneMinion) return false;
+          if (hex.elemental && hex.elemental !== 'earth') return false; // only Earth's hex may be set alight
+          const nonFog = hex.tokens.filter(t => t !== 'fog' && t !== 'forest');
+          return nonFog.length === 0; // empty, or a Forest (which burns)
         });
       }
     }
@@ -754,6 +819,7 @@ export class ActionExecutor {
     const placed: HexId[] = [];
 
     for (const hex of toPlace) {
+      if (this.state.hasToken(hex, 'forest')) this.state.destroyToken(hex, 'forest');
       if (this.state.takeFromSupply('fire', 'fire')) {
         this.state.addToken(hex, 'fire');
         placed.push(hex);
@@ -1042,8 +1108,272 @@ export class ActionExecutor {
   }
 
   // ==========================================
+  // AIR ACTIONS (2v2 variant)
+  // ==========================================
+  // Aethora has two meeples. Actions add the second one; at the start of Air's
+  // turn all but one are removed. Air never blocks other players' movement.
+
+  /** Air cannot move onto Forests (or ocean tiles). */
+  canAirEnter(hexId: HexId): boolean {
+    const hex = this.state.getHex(hexId);
+    if (hex.tokens.includes('forest')) return false;
+    if (hex.tokens.includes('ocean')) return false;
+    return true;
+  }
+
+  /** Hexes a meeple on `from` can reach within `range` (includes staying put). Fog stops movement. */
+  getAirMoveTargets(from: HexId, range: number): HexId[] {
+    return [from, ...getReachableHexes(
+      from, range,
+      (h) => this.canAirEnter(h),
+      (h) => !this.state.hasToken(h, 'fog'),
+    )];
+  }
+
+  /** Gale-force Wind: up to 4 hexes in a line in the direction of the wind. */
+  private getGaleForceTargets(): HexId[] {
+    const targets: HexId[] = [];
+    for (const h of getHexesInDirection(this.state.airHexes[0], this.state.windDir, 4)) {
+      if (!this.canAirEnter(h)) break;
+      targets.push(h);
+      if (this.state.hasToken(h, 'fog')) break; // Fog stops movement
+    }
+    return targets;
+  }
+
+  /** Change Bearing: a Fog may stay or move up to 2 hexes in the direction of the wind. */
+  getFogWindTargets(fogHex: HexId): HexId[] {
+    return [fogHex, ...getHexesInDirection(fogHex, this.state.windDir, 2)];
+  }
+
+  private canPlaceFireToken(hexId: HexId): boolean {
+    const hex = this.state.getHex(hexId);
+    return hex.tokens.filter(t => t !== 'fog').length === 0 && !hex.stoneMinion;
+  }
+
+  /** SOT option: hexes directly downwind of an existing Fire token where a new Fire can be placed. */
+  getAirSpreadTargets(): HexId[] {
+    if ((this.state.getPlayer('fire').supplies.fire ?? 0) <= 0) return [];
+    const targets = new Set<HexId>();
+    for (const [id, hex] of this.state.board) {
+      if (!hex.tokens.includes('fire')) continue;
+      const downwind = getHexesInDirection(id, this.state.windDir, 1)[0];
+      if (downwind !== undefined && this.canPlaceFireToken(downwind)) targets.add(downwind);
+    }
+    return [...targets];
+  }
+
+  private executeAirSpread(targetHex: HexId) {
+    if (!this.state.takeFromSupply('fire', 'fire')) return;
+    this.state.addToken(targetHex, 'fire');
+    if (targetHex === this.state.getPlayer('earth').hexId) {
+      this.handleFireOnEarth();
+    }
+    this.state.addLog(`Air start-of-turn: the wind spread Fire to hex ${targetHex}.`);
+  }
+
+  /** SOT option: move the compass. */
+  setWindDirection(dir: number) {
+    this.state.windDir = dir;
+    this.state.sotUsed = true;
+    this.state.addLog(`Air start-of-turn: moved the compass. Wind now blows ${WIND_DIRECTIONS[dir].name}.`);
+  }
+
+  /** Start of Air's turn: remove all meeples but the one on `keepHex`. */
+  removeAirMeeple(keepHex: HexId) {
+    this.state.setAirHexes([keepHex]);
+  }
+
+  /**
+   * "If you move on Fire, place a Fire under you at the end of your movement."
+   * True if a meeple moving from `from` to `dest` within `range` steps can do so
+   * along a path that touches a Fire token (the starting hex counts).
+   */
+  private airMoveTouchesFire(from: HexId, dest: HexId, range: number): boolean {
+    if (from === dest) return false;
+    const startTouched = this.state.hasToken(from, 'fire');
+    const seen = new Set<string>([`${from}:${startTouched}`]);
+    let frontier: [HexId, boolean][] = [[from, startTouched]];
+    for (let step = 0; step < range; step++) {
+      const next: [HexId, boolean][] = [];
+      for (const [h, touched] of frontier) {
+        if (h !== from && this.state.hasToken(h, 'fog')) continue; // Fog stops movement
+        for (const n of getNeighbors(h)) {
+          if (!this.canAirEnter(n)) continue;
+          const nTouched = touched || this.state.hasToken(n, 'fire');
+          const key = `${n}:${nTouched}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (n === dest && nTouched) return true;
+          next.push([n, nTouched]);
+        }
+      }
+      frontier = next;
+    }
+    return false;
+  }
+
+  /** Place a Fire token (from Fire's supply) under an Air meeple. Returns true if placed. */
+  private placeAirTrail(hexId: HexId): boolean {
+    if (!this.canPlaceFireToken(hexId)) return false;
+    if (!this.state.takeFromSupply('fire', 'fire')) return false;
+    this.state.addToken(hexId, 'fire');
+    if (hexId === this.state.getPlayer('earth').hexId) {
+      this.handleFireOnEarth();
+    }
+    return true;
+  }
+
+  private executeWindShear(dest1: HexId, dest2: HexId): string {
+    const start = this.state.airHexes[0];
+    const trail1 = this.airMoveTouchesFire(start, dest1, 3);
+    const trail2 = this.airMoveTouchesFire(start, dest2, 3);
+    this.state.setAirHexes([dest1, dest2]);
+
+    // Both meeples walking into a player blows that player downwind (before any Fire is placed)
+    const pushMsg = this.resolveAirPush();
+
+    const placed: HexId[] = [];
+    if (trail1 && this.placeAirTrail(dest1)) placed.push(dest1);
+    if (trail2 && dest2 !== dest1 && this.placeAirTrail(dest2)) placed.push(dest2);
+
+    return `Wind Shear — meeples moved to hex ${dest1} and hex ${dest2}${pushMsg}${placed.length ? `. Placed Fire on ${placed.join(', ')}` : ''}`;
+  }
+
+  private executeTempestBarrier(targetHex: HexId): string {
+    const start = this.state.airHexes[0];
+    const trail = this.airMoveTouchesFire(start, targetHex, 1);
+    this.state.setAirHexes([targetHex]);
+    const placed = trail && this.placeAirTrail(targetHex);
+    this.state.tempestBarrier = true;
+    return `Tempest Barrier — ${targetHex === start ? 'stayed' : `moved to hex ${targetHex}`}${placed ? ', placed Fire' : ''}. Water and Earth cannot enter hex ${targetHex}`;
+  }
+
+  private executeGaleForce(targetHex: HexId): string {
+    const start = this.state.airHexes[0];
+    const line = getHexesInDirection(start, this.state.windDir, 4);
+    const path = line.slice(0, line.indexOf(targetHex) + 1);
+    const trail = this.state.hasToken(start, 'fire') || path.some(h => this.state.hasToken(h, 'fire'));
+    // The new meeple stays behind; the other rides the wind
+    this.state.setAirHexes([targetHex, start]);
+    const placed = trail && this.placeAirTrail(targetHex);
+    return `Gale-force Wind — a meeple rode the wind from hex ${start} to hex ${targetHex}${placed ? ', placed Fire' : ''}`;
+  }
+
+  /** If both Air meeples stand on a player's hex, that player is moved 1 hex in the direction of the wind. */
+  private resolveAirPush(): string {
+    this.lastAirPush = null;
+    const [a, b] = this.state.airHexes;
+    if (b === undefined || a !== b) return '';
+    const el = this.state.getHex(a).elemental;
+    if (el !== 'earth' && el !== 'water' && el !== 'fire') return '';
+    const to = this.pushElemental(el);
+    return to !== null ? `. Blew ${el} to hex ${to}` : '';
+  }
+
+  /** Hex an elemental would be blown to (1 hex downwind), or null if it cannot legally land there. */
+  getPushTarget(type: ElementalType): HexId | null {
+    const from = this.state.getPlayer(type).hexId;
+    const to = getHexesInDirection(from, this.state.windDir, 1)[0];
+    if (to === undefined) return null;
+    const ok = type === 'earth' ? this.canEarthEnd(to)
+      : type === 'water' ? this.canWaterEnter(to)
+      : type === 'fire' ? this.canFireEnd(to)
+      : false;
+    return ok ? to : null;
+  }
+
+  /** Blow an elemental 1 hex downwind, applying its landing conversion. Returns the new hex, or null. */
+  pushElemental(type: ElementalType): HexId | null {
+    const to = this.getPushTarget(type);
+    if (to === null) return null;
+    const from = this.state.getPlayer(type).hexId;
+    if (type === 'earth') this.handleEarthConversion(to);
+    if (type === 'water') this.handleWaterConversion(to);
+    if (type === 'fire') this.handleFireConversion(to);
+    this.state.setElementalOnHex(to, type);
+    this.lastAirPush = { type, from, to };
+    return to;
+  }
+
+  /**
+   * "If a player moves through you, push the player in the direction of the wind (if willing)."
+   * Returns the hex the current player may ride the wind to after ending a move on an Air meeple, or null.
+   */
+  getWindRideTarget(): HexId | null {
+    if (!this.state.isTeams) return null;
+    const type = this.state.currentPlayer;
+    if (type !== 'earth' && type !== 'water' && type !== 'fire') return null;
+    const hexId = this.state.getPlayer(type).hexId;
+    if (!this.state.isAirHex(hexId) || hexId === this.state.turnStartHex) return null;
+    return this.getPushTarget(type);
+  }
+
+  // ==========================================
   // SPECIAL ABILITY EXECUTION
   // ==========================================
+
+  /**
+   * Landing hexes for the movement Special cards. Movement may pass over terrain and
+   * other Elementals, but must end on a hex the mover may normally stand on.
+   * Fog stops movement, except for Water. Moving onto an enemy Elemental is a capture.
+   */
+  getSpecialMoveTargets(cardId: string): HexId[] {
+    const type = this.state.currentPlayer;
+    const from = this.state.getPlayer(type).hexId;
+    const fogStops = type !== 'water';
+    const candidates = new Set<HexId>();
+
+    if (cardId === 'move-2-ignore') {
+      const visited = new Set<HexId>([from]);
+      let frontier: HexId[] = [from];
+      for (let step = 0; step < 2; step++) {
+        const next: HexId[] = [];
+        for (const h of frontier) {
+          if (h !== from && fogStops && this.state.hasToken(h, 'fog')) continue;
+          for (const n of getNeighbors(h)) {
+            if (visited.has(n) || this.state.isOceanHex(n)) continue;
+            visited.add(n);
+            candidates.add(n);
+            next.push(n);
+          }
+        }
+        frontier = next;
+      }
+    } else if (cardId === 'move-3-line') {
+      for (const { hexes } of getLineHexes(from, 3)) {
+        for (const h of hexes) {
+          if (this.state.isOceanHex(h)) break;
+          candidates.add(h);
+          if (fogStops && this.state.hasToken(h, 'fog')) break;
+        }
+      }
+    } else if (cardId === 'teleport-shore') {
+      for (const id of this.state.board.keys()) {
+        if (isShore(id) && this.state.isHexEmpty(id) && !this.state.isOceanHex(id)) candidates.add(id);
+      }
+    }
+
+    return [...candidates].filter(h => this.canStandOn(type, h) && this.canSpecialLand(type, h));
+  }
+
+  /** Can this Elemental end a move on the hex? (Enemy Elementals are fine: that is a capture.) */
+  canStandOn(type: ElementalType, hexId: HexId): boolean {
+    switch (type) {
+      case 'earth': return this.canEarthEnd(hexId);
+      case 'water': return this.canWaterEnter(hexId);
+      case 'fire': return this.canFireEnd(hexId);
+      case 'air': return this.canAirEnter(hexId);
+      default: return false;
+    }
+  }
+
+  /** Landing effects when an Elemental arrives on a hex by a Special card (same as a normal move). */
+  applyLandingEffects(type: ElementalType, hexId: HexId) {
+    if (type === 'earth') this.handleEarthConversion(hexId);
+    if (type === 'water') this.handleWaterConversion(hexId);
+    if (type === 'fire') this.handleFireConversion(hexId);
+  }
 
   executeSpecialAbility(): string {
     const card = this.state.specialDeck.useActiveCard();
@@ -1062,6 +1392,7 @@ export class ActionExecutor {
     const hex = this.state.getHex(hexId);
     if (hex.tokens.includes('ocean')) return false;
     if (hex.tokens.includes('fire')) return false;
+    if (this.state.barrierBlocks(hexId)) return false;
     // Mountains and stone minion can be entered (passed through) but not ended on
     return true;
   }
@@ -1070,6 +1401,7 @@ export class ActionExecutor {
     const hex = this.state.getHex(hexId);
     if (hex.tokens.includes('ocean')) return false;
     if (hex.tokens.includes('fire')) return false;
+    if (this.state.barrierBlocks(hexId)) return false;
     // Can pass through mountains and stone minion (but can't end on them)
     // Fog stops movement
     if (hex.tokens.includes('fog') && !hex.elemental) return false;
@@ -1083,6 +1415,9 @@ export class ActionExecutor {
     if (hex.tokens.includes('fire')) return false;
     if (hex.tokens.includes('mountain')) return false;
     if (hex.stoneMinion) return false;
+    if (this.state.barrierBlocks(hexId)) return false;
+    // 2v2: teammates cannot share a hex
+    if (this.state.isTeams && this.state.getPlayer('water').hexId === hexId) return false;
     return true;
   }
 
@@ -1091,6 +1426,26 @@ export class ActionExecutor {
     if (hex.tokens.includes('ocean')) return false;
     if (hex.tokens.includes('mountain')) return false;
     if (hex.stoneMinion) return false;
+    if (this.teamBlocksWater(hexId)) return false;
+    return true;
+  }
+
+  /** 2v2 only: Tempest Barrier, or teammate Earth already on the hex. */
+  private teamBlocksWater(hexId: HexId): boolean {
+    if (!this.state.isTeams) return false;
+    if (this.state.barrierBlocks(hexId)) return true;
+    return this.state.getPlayer('earth').hexId === hexId;
+  }
+
+  /** Extra landing restrictions for Special card movement in the 2v2 variant. */
+  canSpecialLand(type: ElementalType, hexId: HexId): boolean {
+    if (!this.state.isTeams) return true;
+    if (type === 'air') return this.canAirEnter(hexId);
+    if (type === 'earth' || type === 'water') {
+      if (this.state.barrierBlocks(hexId)) return false;
+      const mate = type === 'earth' ? 'water' : 'earth';
+      if (this.state.getPlayer(mate).hexId === hexId) return false;
+    }
     return true;
   }
 

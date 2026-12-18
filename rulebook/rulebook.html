@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeterna Rules</title>
+<style>
+  @font-face { font-family: Montserrat; src: url(fonts/Montserrat-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: Montserrat; src: url(fonts/Montserrat-Italic.ttf); font-weight: 400; font-style: italic; }
+  @font-face { font-family: Montserrat; src: url(fonts/Montserrat-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: Montserrat; src: url(fonts/Montserrat-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Montserrat; src: url(fonts/Montserrat-ExtraBold.ttf); font-weight: 800; }
+
+  :root {
+    --page: #262529;
+    --panel: #1d1c20;
+    --ink: #ece8e1;
+    --muted: #a9a4ad;
+    --gold: #f5c45a;
+    --earth: #8bc34a;
+    --water: #4fb3f6;
+    --fire: #f4692a;
+    --air: #5eead4;
+    --aeterna: #d8bf4c;
+    --night: #1e2530;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #141317; }
+  body { margin: 0; color: var(--ink); font: 15px/1.55 Montserrat, "Segoe UI", sans-serif; }
+  main { max-width: 800px; margin: 0 auto; background: var(--page); padding: 0 48px 56px; }
+  img { display: block; max-width: 100%; }
+
+  .cover { margin: 0 -48px 32px; background: var(--night); }
+  .cover p { margin: 0; padding: 12px; text-align: center; color: var(--gold); font-weight: 600; letter-spacing: .08em; }
+  .story { text-align: center; font-size: 1.05em; margin: 24px auto 0; max-width: 600px; }
+  .story img { width: 90px; margin: 0 auto 16px; }
+
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  h2 {
+    margin: 44px 0 14px;
+    color: var(--gold);
+    font-size: 1.7em;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-align: center;
+    break-after: avoid;
+  }
+  h3 { margin: 26px 0 8px; color: var(--gold); font-size: 1.15em; font-weight: 700; break-after: avoid; }
+  h4 { margin: 18px 0 6px; font-size: 1em; font-weight: 700; break-after: avoid; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 24px; }
+  li { margin: 5px 0; }
+  li::marker { color: var(--gold); }
+  .tagline { color: var(--muted); font-style: italic; text-align: center; margin-top: -4px; }
+  .new { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--gold); color: #241c05; font-size: .72em; font-weight: 800; letter-spacing: .05em; vertical-align: .15em; }
+
+  /* elemental colors */
+  .earth { color: var(--earth); } .water { color: var(--water); } .fire { color: var(--fire); }
+  .air { color: var(--air); } .aet { color: var(--aeterna); } .gold { color: var(--gold); }
+  b.earth, b.water, b.fire, b.air, b.aet { font-weight: 700; }
+
+  /* inline token icons, as on the player boards */
+  .i { display: inline-block; height: 1.35em; width: auto; vertical-align: -.33em; margin: 0 1px; }
+
+  .panel { background: var(--panel); border-radius: 10px; padding: 6px 24px 14px; margin: 16px 0; }
+  .actions dt, .actions dd, .panel li, .panel p { break-inside: avoid; }
+  .note { font-size: .9em; color: var(--muted); }
+  .note b { color: var(--gold); }
+  .actions dt { margin-top: 10px; font-weight: 700; }
+  .actions dd { margin: 2px 0 0 0; }
+
+  .components { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; margin-top: 16px; text-align: center; }
+  .component { break-inside: avoid; }
+  .component img { height: 56px; width: auto; margin: 0 auto 6px; object-fit: contain; }
+  .component strong { display: block; font-weight: 600; }
+  .component span { color: var(--gold); font-weight: 700; }
+  .component.wide { grid-column: span 2; }
+  .component.wide img { height: 84px; }
+  .group-label { grid-column: 1 / -1; margin: 10px 0 -4px; text-align: left; font-weight: 700; color: var(--gold); border-bottom: 1px solid #3a383e; padding-bottom: 4px; }
+
+  .setup-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .setup-table td { padding: 8px 6px; border-bottom: 1px solid #3a383e; vertical-align: middle; }
+  .setup-table td:first-child { width: 150px; font-weight: 700; }
+
+  .head { display: flex; align-items: center; gap: 20px; margin-top: 44px; break-after: avoid; }
+  .head img { width: 140px; flex: none; }
+  .head div { flex: 1; }
+  .head h2 { margin: 0 0 6px; text-align: left; }
+  .head .tagline { text-align: left; margin: 0; }
+
+  .board-img { border-radius: 10px; margin: 14px 0; }
+  figure { margin: 14px auto; break-inside: avoid; }
+  figure img { margin: 0 auto; border-radius: 8px; }
+  figcaption { text-align: center; font-size: .85em; color: var(--muted); margin-top: 6px; }
+  .order { text-align: center; font-weight: 700; font-size: 1.1em; margin: 12px 0; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+  .modes div { background: var(--panel); border-radius: 10px; padding: 12px 14px; }
+  .modes strong { display: block; color: var(--gold); }
+  .credits { text-align: center; margin-top: 56px; }
+  .credits img { width: 260px; margin: 0 auto 24px; border-radius: 50%; }
+
+  .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; break-inside: avoid; }
+  .tips div { border-radius: 10px; padding: 10px 16px; }
+  .tips .beware { background: #3a1f1c; border-left: 4px solid #e5533d; }
+  .tips .hint { background: #1d3227; border-left: 4px solid var(--earth); }
+  .tips strong { display: block; margin-bottom: 4px; }
+  .tips p { margin: 4px 0; }
+  @media (max-width: 640px) { .tips { grid-template-columns: 1fr; } }
+  .page-break { break-before: page; }
+
+  @media (max-width: 640px) {
+    main { padding: 0 16px 40px; }
+    .cover { margin: 0 -16px 24px; }
+    .components { grid-template-columns: repeat(2, 1fr); }
+    .modes { grid-template-columns: 1fr; }
+    .head img { width: 90px; }
+  }
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, main { background: var(--page); }
+    main { max-width: none; padding: 14mm 16mm; }
+    .cover { margin: -14mm -16mm 0; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Aeterna: Clash of Elements — Rulebook</h1>
+
+<div class="cover">
+  <img src="img/cover.jpg" alt="Aeterna: Clash of Elements — The Rulebook">
+  <p>RULEBOOK · 2026 EDITION</p>
+</div>
+
+<div class="story">
+  <img src="img/logo.png" alt="">
+  <p>For eons, Aeterna has thrived in perfect balance. Now, a dark presence is starting to corrupt the island, feeding upon the harmonious energies between the elemental forces. The Elementals are forced to break the harmony in order to save the island.</p>
+  <p>The corruption is deep rooted and in order to fight it you must unleash your ultimate potential, at any cost. Destroy the other Elementals and assume full control of Aeterna.</p>
+  <p>There can be no balance upon Aeterna. Only one Elemental can prevail, and it must be you.</p>
+</div>
+
+<h2>Ways to Play</h2>
+<div class="modes">
+  <div><strong>3 players</strong>Earth, Water and Fire, each for themselves. The core game.</div>
+  <div><strong>4 players <span class="new">NEW</span></strong>Add <b class="aet">Aeterna</b>, the island itself, who wins by keeping the Elementals in balance.</div>
+  <div><strong>2 vs 2 <span class="new">NEW</span></strong><span class="water">Water</span> + <span class="earth">Earth</span> against <span class="fire">Fire</span> + <span class="air">Air</span> (Aethora).</div>
+</div>
+<p>Learn the 3-player game first. The 4-player game and the 2 vs 2 variant each have their own section near the end of this book and change only what they describe.</p>
+
+<h2 class="page-break">Components</h2>
+<div class="components">
+  <div class="group-label">Core game</div>
+  <div class="component wide"><img src="img/board.jpg" alt=""><strong>Board</strong><span>x1</span></div>
+  <div class="component"><img src="img/special.png" alt=""><strong>Special Ability cards</strong><span>x12</span></div>
+  <div class="component"><strong>Action markers</strong><span>x1 per Elemental</span></div>
+  <div class="component"><img src="img/earth.png" alt=""><strong class="earth">Earth Elemental</strong>Kaijom</div>
+  <div class="component"><img src="img/water.png" alt=""><strong class="water">Water Elemental</strong>Nitsuji</div>
+  <div class="component"><img src="img/fire-elemental.png" alt=""><strong class="fire">Fire Elemental</strong>Krakatoa</div>
+  <div class="component"><img src="img/minion.png" alt=""><strong>Stone Minion</strong><span>x1</span></div>
+  <div class="component"><img src="img/mountain.png" alt=""><strong>Mountain</strong><span>x4</span></div>
+  <div class="component"><img src="img/forest.png" alt=""><strong>Forest</strong><span>x3</span></div>
+  <div class="component"><img src="img/lake.png" alt=""><strong>Lake</strong><span>x5</span></div>
+  <div class="component"><img src="img/fog.png" alt=""><strong>Fog</strong><span>x2</span></div>
+  <div class="component"><img src="img/fire.png" alt=""><strong>Fire</strong><span>x12</span></div>
+  <div class="component wide"><img src="img/board-kaijom.jpg" alt=""><strong>Player boards &amp; aids</strong><span>x1 per Elemental</span></div>
+
+  <div class="group-label">4-player game</div>
+  <div class="component wide"><img src="img/board-aeterna.jpg" alt=""><strong class="aet">Aeterna player board</strong>with the Elemental Power track</div>
+  <div class="component"><strong>Ocean tiles</strong><span>x2</span></div>
+
+  <div class="group-label">2 vs 2 variant</div>
+  <div class="component wide"><img src="img/board-aethora.jpg" alt=""><strong class="air">Aethora player board</strong></div>
+  <div class="component"><img src="img/air.png" alt=""><strong class="air">Air meeples</strong><span>x2</span></div>
+  <div class="component"><img src="img/compass.jpg" alt=""><strong>Compass token</strong><span>x1</span></div>
+</div>
+
+<h2 class="page-break">Setup</h2>
+<ol>
+  <li>Place the board between the players.</li>
+  <li>Each player chooses an Elemental (or deal them out at random) and takes its player board, action marker and pieces:
+    <table class="setup-table">
+      <tr><td class="earth">Earth</td><td><img class="i" src="img/earth.png" alt="Earth"> standee, <img class="i" src="img/forest.png" alt="Forest"> x3, <img class="i" src="img/mountain.png" alt="Mountain"> x3</td></tr>
+      <tr><td class="water">Water</td><td><img class="i" src="img/water.png" alt="Water"> standee, <img class="i" src="img/lake.png" alt="Lake"> x4, <img class="i" src="img/fog.png" alt="Fog"> x1</td></tr>
+      <tr><td class="fire">Fire</td><td><img class="i" src="img/fire-elemental.png" alt="Fire"> standee, <img class="i" src="img/fire.png" alt="Fire"> x11</td></tr>
+    </table>
+    The pieces next to your player board are your <b class="gold">supply</b>. Tokens that are destroyed or removed go back to their owner's supply.
+  </li>
+  <li>Choose a scenario. It shows where the Elementals, the Stone Minion <img class="i" src="img/minion.png" alt="Stone Minion"> and the remaining tokens (one <img class="i" src="img/mountain.png" alt="Mountain">, one <img class="i" src="img/lake.png" alt="Lake"> with a <img class="i" src="img/fog.png" alt="Fog"> on it, and one <img class="i" src="img/fire.png" alt="Fire">) start, and which Elemental goes first.
+    <figure><img src="img/scenarios.jpg" alt="Scenarios 1 to 3"><figcaption>Scenario 1: Earth starts · Scenario 2: Water starts · Scenario 3: Fire starts</figcaption></figure>
+  </li>
+  <li>Shuffle the Special Ability deck and place it face up next to the board. Turn over the top card and place it beside the deck: this is the <b class="gold">active</b> Special Ability. Everyone should be able to see both the active card and the next card on the deck.</li>
+</ol>
+
+<h2>Objective</h2>
+<p>Players take turns using actions to move and to reshape the island with their tokens. The first Elemental to complete one of its <b class="gold">win conditions</b> (printed on its player board) wins the game.</p>
+
+<h2 class="page-break">Player Turn</h2>
+<p>Starting with the first player, take turns performing these two steps in order:</p>
+<ol>
+  <li><b class="gold">Start of turn</b>: you may perform your Elemental's start of turn ability. It is optional.</li>
+  <li><b class="gold">Action</b>: choose one of your actions that does <em>not</em> have your action marker on it and perform it. Then move your action marker onto that action. <span class="gold">You can never use the same action two turns in a row, so plan ahead!</span></li>
+</ol>
+<p class="note"><b>Note:</b> When an action has two parts, you may do them in either order.</p>
+<p>Turns don't pass around the table. There is a set order:</p>
+<p class="order"><span class="earth">Earth</span> → <span class="water">Water</span> → <span class="fire">Fire</span> → <span class="earth">Earth</span> …</p>
+
+<h2>Special Ability</h2>
+<img src="img/special.png" alt="" style="width:90px;margin:0 auto 10px">
+<p>Every Elemental has a <b class="gold">Special</b> action: perform the ability on the active Special Ability card, then discard it and turn over the next card from the deck. When the deck runs out, shuffle the discards to form a new deck. (In the 4-player game the deck is <em>not</em> reshuffled; see Aeterna.)</p>
+<p>The deck holds two copies of each of these six cards:</p>
+<div class="panel">
+<dl class="actions">
+  <dt>Use Start of Turn</dt><dd>Perform your start of turn ability again, even if you skipped it this turn.</dd>
+  <dt>Move 2, Ignore Terrain</dt><dd>Move up to 2 hexes, passing over terrain and other Elementals. You must still end on a hex you are allowed to stand on.</dd>
+  <dt>Move 3 in a Line</dt><dd>Move up to 3 hexes in a straight line, ending on a hex you are allowed to stand on.</dd>
+  <dt>Teleport to Shore</dt><dd>Move instantly to any empty shore hex.</dd>
+  <dt>Use Any Ability</dt><dd>Perform any one of your four actions, even the one under your action marker.</dd>
+  <dt>Swap Places</dt><dd>Choose any two Elementals. They switch places.</dd>
+</dl>
+</div>
+<p>Moving with a Special Ability card counts as your Elemental moving: everything that happens when you end a move or enter a hex still happens (Earth growing a Forest on a Lake, Water's Fog moving, and so on). <b class="gold">Teleport to Shore</b> is not a move, so Water's Fog does not move with it. If a card puts an Elemental somewhere it may not stand, that Elemental must move (see <a class="gold" href="#forced">Forced moves</a>).</p>
+
+<h2 class="page-break">The Island</h2>
+<h3><img class="i" src="img/mountain.png" alt=""> Mountains</h3>
+<p>Mountains block movement. No Elemental can enter a hex with a Mountain, except Earth, who may pass through one but not end a move on it. If a Mountain is ever destroyed, it also destroys every <img class="i" src="img/fire.png" alt="Fire">, <img class="i" src="img/lake.png" alt="Lake">, <img class="i" src="img/forest.png" alt="Forest"> and <img class="i" src="img/mountain.png" alt="Mountain"> next to it, returning them to their owners' supplies.</p>
+
+<h3><img class="i" src="img/fog.png" alt=""> Fog</h3>
+<ul>
+  <li>Fog can never be destroyed.</li>
+  <li><b class="gold">Fog stops movement.</b> When any Elemental other than <span class="water">Water</span> enters a hex with Fog, its movement ends there. This applies to every kind of movement: actions, Special Ability cards and being pushed. <span class="new">CHANGED</span></li>
+  <li>A hex holding only Fog counts as empty for anything that needs an empty hex.</li>
+  <li>Movement restrictions apply to teleports too. You cannot teleport onto a Fog that shares a hex with a Mountain.</li>
+</ul>
+
+<h3>Shore</h3>
+<div style="display:flex;gap:20px;align-items:center">
+  <p style="flex:1">Shore hexes are all the hexes along the edge of the island.</p>
+  <img src="img/shore.jpg" alt="Water surfing from one shore hex to another" style="width:200px;border-radius:8px">
+</div>
+
+<h3 id="forced">Forced moves</h3>
+<p>Some effects leave an Elemental on a hex it may not stand on. It must immediately move 1 hex, following its normal restrictions. If it cannot move, it is <b class="gold">trapped</b>:</p>
+<ul>
+  <li>Fire placed on the <span class="earth">Earth Elemental</span>'s hex: Earth must move. If Earth is trapped, <span class="fire">Fire</span> wins.</li>
+  <li>The <span class="fire">Fire Elemental</span> ends up on a Lake (for example through Swap Places): Fire must move. If Fire is trapped, <span class="water">Water</span> wins. <span class="new">NEW</span></li>
+</ul>
+
+<!-- ============ EARTH ============ -->
+<div class="head page-break">
+  <img src="img/art-earth.png" alt="">
+  <div><h2><span class="earth">Earth</span> Elemental</h2>
+  <p class="tagline">Manipulate the land as you see fit — creating forests or destroying mountains at will — to exert your seismic command over Aeterna and carve a path to victory.</p></div>
+</div>
+<img class="board-img" src="img/board-kaijom.jpg" alt="Kaijom player board">
+<div class="tips"><div class="beware"><strong>Beware!</strong><p>Try not to end your turn within range of the <span class="fire">Fire Elemental</span> <img class="i" src="img/fire-elemental.png" alt="Fire">.</p></div><div class="hint"><strong>Hint!</strong><p>Use your Mountains <img class="i" src="img/mountain.png" alt="Mountain"> to protect yourself from the <span class="fire">Fire Elemental</span>.</p></div></div>
+<div class="panel">
+  <h3>Win condition</h3>
+  <p>Move <img class="i" src="img/earth.png" alt="Earth"> or <img class="i" src="img/minion.png" alt="Stone Minion"> into the <span class="water">Water Elemental</span>'s hex, <em>or</em> have 3 <img class="i" src="img/forest.png" alt="Forests"> on the board at the same time.</p>
+  <h3>Restrictions</h3>
+  <p>Cannot move onto <img class="i" src="img/fire.png" alt="Fire"> or end a move on <img class="i" src="img/mountain.png" alt="Mountain">.</p>
+  <h3>Special rules</h3>
+  <ul>
+    <li>Ending a move on a <img class="i" src="img/lake.png" alt="Lake"> returns it to Water's supply and places a <img class="i" src="img/forest.png" alt="Forest"> on the same or an adjacent empty hex.</li>
+    <li>The <b class="gold">Stone Minion</b> <img class="i" src="img/minion.png" alt=""> destroys every token in the hexes it moves into and blocks movement like a <img class="i" src="img/mountain.png" alt="Mountain">.</li>
+  </ul>
+  <h3>Start of turn</h3>
+  <p>Move the <img class="i" src="img/minion.png" alt="Stone Minion"> up to 1 hex.</p>
+  <h3>Actions</h3>
+  <dl class="actions">
+    <dt class="earth">Uproot</dt><dd>Move up to 3 hexes, or 4 if there is a <img class="i" src="img/forest.png" alt="Forest"> on the board.</dd>
+    <dt class="earth">Raise Mountain</dt><dd>Move up to 1 hex. Place a <img class="i" src="img/mountain.png" alt="Mountain"> on an empty hex. If all Mountains are already on the board, move one of them to an empty hex instead.</dd>
+    <dt class="earth">Landslide</dt><dd>Move up to as many hexes as there are <img class="i" src="img/mountain.png" alt="Mountains"> on the board. You may destroy one <img class="i" src="img/mountain.png" alt="Mountain"> (which destroys everything next to it).</dd>
+    <dt class="earth">Sprout <span class="new">RENAMED</span></dt><dd>Replace a <img class="i" src="img/lake.png" alt="Lake"> next to a <img class="i" src="img/forest.png" alt="Forest"> with a <img class="i" src="img/forest.png" alt="Forest">. Return the Lake to Water's supply. <span class="note">(Formerly Mystic Growth.)</span></dd>
+  </dl>
+</div>
+
+<!-- ============ WATER ============ -->
+<div class="head page-break">
+  <img src="img/art-water.png" alt="">
+  <div><h2><span class="water">Water</span> Elemental</h2>
+  <p class="tagline">Your unrivaled mastery of the sea and skies will serve you well, as you summon mystifying fog and torrential floods to inundate the land with your influence.</p></div>
+</div>
+<img class="board-img" src="img/board-nitsuji.jpg" alt="Nitsuji player board">
+<div class="tips"><div class="beware"><strong>Beware!</strong><p>Try not to end your turn one space from the Stone Minion <img class="i" src="img/minion.png" alt="Stone Minion">.</p><p>Try not to end your turn within range of the <span class="earth">Earth Elemental</span> <img class="i" src="img/earth.png" alt="Earth">.</p></div><div class="hint"><strong>Hint!</strong><p>Use your Fog <img class="i" src="img/fog.png" alt="Fog"> to block the <span class="earth">Earth Elemental</span> or to trap the <span class="fire">Fire Elemental</span>.</p></div></div>
+<div class="panel">
+  <h3>Win condition</h3>
+  <p>Move into the <span class="fire">Fire Elemental</span>'s hex, <em>or</em> trap the Fire Elemental (see Forced moves).</p>
+  <h3>Restrictions</h3>
+  <p>Cannot move onto <img class="i" src="img/mountain.png" alt="Mountain">.</p>
+  <h3>Special rules</h3>
+  <ul>
+    <li>Moving into a hex with <img class="i" src="img/fire.png" alt="Fire"> returns the Fire to its supply and replaces it with a <img class="i" src="img/lake.png" alt="Lake">.</li>
+    <li>Every time your Elemental moves, one or both of your <img class="i" src="img/fog.png" alt="Fog"> may also move 1 hex.</li>
+    <li>When you place your last <img class="i" src="img/lake.png" alt="Lake">, place the <img class="i" src="img/fog.png" alt="Fog"> from your supply on it.</li>
+  </ul>
+  <h3>Start of turn</h3>
+  <p>Move up to 1 hex, <em>or</em> teleport to a <img class="i" src="img/lake.png" alt="Lake"> or <img class="i" src="img/fog.png" alt="Fog">.</p>
+  <h3>Actions</h3>
+  <dl class="actions">
+    <dt class="water">Mosey</dt><dd>Move up to 1 hex.</dd>
+    <dt class="water">Conjure Lakes</dt><dd>Place two <img class="i" src="img/lake.png" alt="Lakes"> on empty hexes up to 3 hexes from you. If your supply is empty, instead move up to two Lakes already on the board to empty hexes up to 3 hexes from you.</dd>
+    <dt class="water">Ocean Surf</dt><dd>Teleport from one shore hex to another empty shore hex.</dd>
+    <dt class="water">Re-materialize</dt><dd>Switch places with a <img class="i" src="img/fog.png" alt="Fog">. Any Lake stays where it is.</dd>
+  </dl>
+</div>
+
+<!-- ============ FIRE ============ -->
+<div class="head page-break">
+  <img src="img/art-fire.png" alt="">
+  <div><h2><span class="fire">Fire</span> Elemental</h2>
+  <p class="tagline">You are heat and light, incarnate. Spread your flames with scorching speed, and reduce Aeterna to a mere effigy of your unquenchable power.</p></div>
+</div>
+<img class="board-img" src="img/board-krakatoa.jpg" alt="Krakatoa player board">
+<div class="tips"><div class="beware"><strong>Beware!</strong><p>Try not to end your turn one space from the <span class="water">Water Elemental</span> <img class="i" src="img/water.png" alt="Water">, a Lake <img class="i" src="img/lake.png" alt="Lake"> or the Fog <img class="i" src="img/fog.png" alt="Fog">.</p></div><div class="hint"><strong>Hint!</strong><p>Use your Fire <img class="i" src="img/fire.png" alt="Fire"> to trap the <span class="earth">Earth Elemental</span>.</p></div></div>
+<div class="panel">
+  <h3>Win condition</h3>
+  <p>Move into or trap the <span class="earth">Earth Elemental</span>, <em>or</em> place all your <img class="i" src="img/fire.png" alt="Fire"> on the board.</p>
+  <h3>Restrictions</h3>
+  <p>Cannot move onto <img class="i" src="img/mountain.png" alt="Mountain"> or <img class="i" src="img/lake.png" alt="Lake">.</p>
+  <h3>Special rules</h3>
+  <ul>
+    <li>Your actions (but not your start of turn ability) may place <img class="i" src="img/fire.png" alt="Fire"> on hexes occupied by the <span class="earth">Earth Elemental</span> or a <img class="i" src="img/forest.png" alt="Forest">. Fire on Earth's hex forces Earth to move. Fire placed on a Forest destroys the Forest.</li>
+    <li>Moving into a hex with a <img class="i" src="img/forest.png" alt="Forest"> returns it to Earth's supply and replaces it with <img class="i" src="img/fire.png" alt="Fire">.</li>
+    <li><b class="gold">Bonus movement:</b> with 4 or fewer <img class="i" src="img/fire.png" alt="Fire"> in your supply, all your movement gets +1. Firestorm places its Fire before you move, so it can switch the bonus on mid-action.</li>
+  </ul>
+  <h3>Start of turn</h3>
+  <p>Place a <img class="i" src="img/fire.png" alt="Fire"> on your own hex, <em>or</em> on an empty hex next to another <img class="i" src="img/fire.png" alt="Fire">.</p>
+  <h3>Actions</h3>
+  <dl class="actions">
+    <dt class="fire">Smoke Dash</dt><dd>Move up to 2 hexes in a straight line, passing over terrain (but not Fog). You still cannot end on a Mountain or Lake.</dd>
+    <dt class="fire">Flame Dash</dt><dd>Move up to 3 hexes in a straight line. Place a <img class="i" src="img/fire.png" alt="Fire"> under you, before or after moving.</dd>
+    <dt class="fire">Firestorm</dt><dd>Choose up to 3 different fire groups and add a <img class="i" src="img/fire.png" alt="Fire"> to each. Then move freely through connected Fire, plus 1 more hex. <span class="note">A fire group is one or more adjacent Fire tokens. Fog still stops you.</span></dd>
+    <dt class="fire">Firewall</dt><dd>Place 3 <img class="i" src="img/fire.png" alt="Fire"> in a line from the Fire Elemental. No Fire is placed on Lakes or Mountains, but the line continues behind them.</dd>
+  </dl>
+  <figure><img src="img/firewall.jpg" alt="Firewall example: the line skips a Lake and continues behind it" style="max-width:440px"><figcaption>Firewall skips the Lake and continues behind it.</figcaption></figure>
+</div>
+
+<h2 class="page-break">Game End</h2>
+<p>The first Elemental to complete one of its win conditions wins immediately.</p>
+<p>In the 3-player game, the player whose turn would have come next after the winner takes last place. <span class="gold">For example: if Earth wins, Water is third and Fire is second.</span></p>
+
+<!-- ============ AETERNA ============ -->
+<div class="head page-break">
+  <img src="img/logo.png" alt="">
+  <div><h2><span class="aet">Aeterna</span> <span class="new">4 PLAYERS</span></h2>
+  <p class="tagline">The island itself takes a seat at the table. It wants only one thing: balance.</p></div>
+</div>
+<img class="board-img" src="img/board-aeterna.jpg" alt="Aeterna player board">
+<p>With four players, the fourth player is Aeterna. Aeterna has no standee: it reshapes the board from outside and takes the turn after Fire.</p>
+<p class="order"><span class="earth">Earth</span> → <span class="water">Water</span> → <span class="fire">Fire</span> → <span class="aet">Aeterna</span> …</p>
+<div class="panel">
+  <h3>Setup</h3>
+  <p>Aeterna takes its player board, an action marker and 2 ocean tiles as its supply.</p>
+  <h3>Elemental Power</h3>
+  <p>Each Elemental's power is the number of its tokens on the board, up to a maximum of 5:</p>
+  <ul>
+    <li><span class="fire">Fire</span>: <img class="i" src="img/fire.png" alt="Fire tokens"> on the board</li>
+    <li><span class="water">Water</span>: <img class="i" src="img/lake.png" alt="Lakes"> on the board</li>
+    <li><span class="earth">Earth</span>: <img class="i" src="img/forest.png" alt="Forests"> + <img class="i" src="img/mountain.png" alt="Mountains"> on the board</li>
+  </ul>
+  <p>Keep the power track on Aeterna's board up to date as tokens come and go.</p>
+  <h3>Win condition</h3>
+  <p>All three Elementals have <b class="gold">equal power at the start of your turn</b>, <em>or</em> the <b class="gold">Special Ability deck runs out</b>. In the 4-player game the deck is never reshuffled.</p>
+  <h3>Start of turn</h3>
+  <p>If the power is in balance, you win. If not, you may <b class="gold">duplicate a token</b>: choose a <img class="i" src="img/fire.png" alt="Fire">, <img class="i" src="img/lake.png" alt="Lake">, <img class="i" src="img/forest.png" alt="Forest"> or <img class="i" src="img/mountain.png" alt="Mountain"> on the board and place another one from its owner's supply on an empty hex within 2 hexes of it.</p>
+  <h3>Actions</h3>
+  <p>Aeterna has no Special action.</p>
+  <dl class="actions">
+    <dt class="aet">Tide's Embrace</dt><dd>Place an ocean tile on an empty shore hex, or move one already on the board to another empty shore hex. <span class="note">An ocean tile removes its hex from play: nothing may enter it and no token may be placed there.</span></dd>
+    <dt class="aet">Ash to Lush</dt><dd>Place a <img class="i" src="img/fire.png" alt="Fire"> from Fire's supply on an empty hex. If Fire's supply is empty, move one already on the board instead.</dd>
+    <dt class="aet">Bark and Bough</dt><dd>Place a <img class="i" src="img/forest.png" alt="Forest"> from Earth's supply on an empty hex. If Earth's supply is empty, move one already on the board instead.</dd>
+    <dt class="aet">Aeterna's Favor</dt><dd>Remove the action marker from one Elemental's action, so that Elemental may use it again.</dd>
+  </dl>
+</div>
+
+<!-- ============ AIR / 2v2 ============ -->
+<div class="head page-break">
+  <img src="img/art-air.png" alt="">
+  <div><h2><span class="air">2 vs 2</span>: Aethora</h2>
+  <p class="tagline">The wind takes Fire's side. Water and Earth must stand together or burn.</p></div>
+</div>
+<img class="board-img" src="img/board-aethora.jpg" alt="Aethora player board">
+<p>In this variant <span class="water">Water</span> and <span class="earth">Earth</span> play as a team against <span class="fire">Fire</span> and <span class="air">Air</span> (Aethora). Turns alternate between the teams:</p>
+<p class="order"><span class="earth">Earth</span> → <span class="fire">Fire</span> → <span class="water">Water</span> → <span class="air">Air</span> …</p>
+
+<h3>Setup</h3>
+<p>Set up as for the 3-player game. Then Air takes its player board, an action marker and both Air meeples, places one meeple on its starting hex and sets the compass token to the scenario's wind direction. <span class="note">(In Scenario 1, Air starts on hex 12 with the wind blowing South-West. TODO: mark Air's start on the scenario maps.)</span></p>
+
+<h3>Team win conditions</h3>
+<div class="panel">
+  <p><b class="water">Water</b> + <b class="earth">Earth</b> win by capturing <span class="fire">Fire</span>: Water, Earth or the Stone Minion moves into Fire's hex, or Fire is trapped on a Lake.</p>
+  <p><b class="fire">Fire</b> + <b class="air">Air</b> win by placing all 11 <img class="i" src="img/fire.png" alt="Fire"> on the board, or by capturing <span class="earth">Earth</span>: moving into Earth's hex or trapping Earth.</p>
+  <p class="note">Earth's own win conditions (capturing Water, 3 Forests) do not count in this variant, and teammates can never share a hex.</p>
+</div>
+
+<h3>The wind</h3>
+<img src="img/compass.jpg" alt="Compass" style="width:150px;float:right;margin:0 0 10px 16px;border-radius:50%">
+<p>The compass token shows which way the wind blows: one of the six hex directions. <b class="gold">Downwind</b> means in that direction, in a straight line.</p>
+
+<h3>Air meeples</h3>
+<ul>
+  <li><b class="gold">Air never blocks.</b> Other Elementals may move through and stop on hexes with Air meeples.</li>
+  <li>Air cannot enter <img class="i" src="img/forest.png" alt="Forests">. Fog stops Air's movement like everyone else's.</li>
+  <li><b class="gold">Trail of embers:</b> if a meeple starts on or moves over a <img class="i" src="img/fire.png" alt="Fire">, place a Fire from Fire's supply under it where it ends.</li>
+  <li><b class="gold">Gust:</b> if both meeples end on the same player's hex, that player is blown 1 hex downwind.</li>
+  <li><b class="gold">Riding the wind:</b> if another player ends their move on an Air meeple, they may be pushed 1 hex downwind at the end of their turn, if they wish.</li>
+</ul>
+
+<div class="panel">
+  <h3>Start of turn</h3>
+  <p>Remove all but one of your meeples (you choose which stays). Then either <b class="gold">turn the compass</b> to point in any direction, or <b class="gold">spread fire</b>: place 1 <img class="i" src="img/fire.png" alt="Fire"> from Fire's supply on the hex directly downwind of a Fire already on the board.</p>
+  <h3>Actions</h3>
+  <dl class="actions">
+    <dt class="air">Wind Shear</dt><dd>Add your second meeple to your hex, then move each meeple up to 3 hexes.</dd>
+    <dt class="air">Tempest Barrier</dt><dd>Move up to 1 hex. Until your next turn, <span class="water">Water</span> and <span class="earth">Earth</span> cannot enter your hex.</dd>
+    <dt class="air">Gale-force Wind</dt><dd>Add your second meeple to your hex, then move one meeple up to 4 hexes downwind.</dd>
+    <dt class="air">Change Bearing</dt><dd>Every <img class="i" src="img/fog.png" alt="Fog"> may move up to 2 hexes downwind.</dd>
+    <dt class="air">Special</dt><dd>Use the active Special Ability card, as normal.</dd>
+  </dl>
+</div>
+
+<div class="credits page-break">
+  <img src="img/compass.jpg" alt="">
+  <h3>Credits</h3>
+  <p><span class="gold">Game Design</span> Joakim Engfors<br>
+  <span class="gold">Graphic Design, Art &amp; Illustrations</span> Edwin Gunadi Hasan<br>
+  <span class="gold">Editor</span> Mark Butt</p>
+</div>
+
+</main>
+</body>
+</html>

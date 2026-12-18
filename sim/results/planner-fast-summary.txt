@@ -1,0 +1,15 @@
+
+=== ffa3 — 600 games, bot: planner, seats: all ===
+  fire            396  66.0% ±3.8
+  earth           136  22.7% ±3.4
+  water            68  11.3% ±2.5
+  how:
+    fire: all Fire placed                259
+    earth: 3 Forests                     132
+    fire: captured Earth                 132
+    water: captured Fire                 68
+    fire: Earth trapped                  5
+    earth: captured Water                4
+  rounds: median 6, mean 6.1, min 2, max 14
+
+Saved sim/results/2026-11-20T07-29-18-422Z-planner-all.json  (271s)

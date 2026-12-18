@@ -64,6 +64,15 @@
     --aeterna-border: rgba(201, 168, 76, 0.25);
     --aeterna-gradient: linear-gradient(135deg, #7a6420 0%, #c9a84c 100%);
 
+    /* Air / Aethora */
+    --air-primary: #5eead4;
+    --air-secondary: #ccfbf1;
+    --air-dark: #0f766e;
+    --air-glow: rgba(94, 234, 212, 0.3);
+    --air-bg: rgba(94, 234, 212, 0.08);
+    --air-border: rgba(94, 234, 212, 0.25);
+    --air-gradient: linear-gradient(135deg, #0f766e 0%, #5eead4 100%);
+
     /* Token colors */
     --token-mountain: #78909c;
     --token-forest: #66bb6a;
@@ -173,3 +182,34 @@ body {
 .theme-water { --el-primary: var(--water-primary); --el-secondary: var(--water-secondary); --el-dark: var(--water-dark); --el-glow: var(--water-glow); --el-bg: var(--water-bg); --el-border: var(--water-border); --el-gradient: var(--water-gradient); }
 .theme-fire { --el-primary: var(--fire-primary); --el-secondary: var(--fire-secondary); --el-dark: var(--fire-dark); --el-glow: var(--fire-glow); --el-bg: var(--fire-bg); --el-border: var(--fire-border); --el-gradient: var(--fire-gradient); }
 .theme-aeterna { --el-primary: var(--aeterna-primary); --el-secondary: var(--aeterna-secondary); --el-dark: var(--aeterna-dark); --el-glow: var(--aeterna-glow); --el-bg: var(--aeterna-bg); --el-border: var(--aeterna-border); --el-gradient: var(--aeterna-gradient); }
+
+.theme-air { --el-primary: var(--air-primary); --el-secondary: var(--air-secondary); --el-dark: var(--air-dark); --el-glow: var(--air-glow); --el-bg: var(--air-bg); --el-border: var(--air-border); --el-gradient: var(--air-gradient); }
+
+/* ---- 2v2 variant: Air / Aethora ---- */
+.player-card.active-turn.theme-air { box-shadow: 0 0 16px var(--el-glow), 0 0 36px rgba(94, 234, 212, 0.25); }
+.log-entry .log-player.air { color: var(--air-primary); }
+.turn-order-pip.air { border-color: var(--air-border); }
+
+.standee-air { z-index: 6; }
+.standee-figure-air { width: 62px; height: 104px; opacity: 0.92; background: #5f6f73; }
+.tempest-ring { animation: tempest-pulse 1.6s ease-in-out infinite alternate; }
+@keyframes tempest-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+
+.wind-compass {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+    width: 96px;
+    padding: 8px 8px 10px;
+    border-radius: var(--radius-lg, 12px);
+    background: rgba(10, 22, 40, 0.8);
+    border: 1px solid var(--air-border);
+    text-align: center;
+    pointer-events: none;
+    font-family: var(--font-display);
+    color: var(--air-primary);
+}
+.wind-compass-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+.wind-compass-rose { display: block; width: 72px; height: 72px; margin: 4px auto; }
+.wind-compass-dir { font-size: 11px; font-weight: 700; }

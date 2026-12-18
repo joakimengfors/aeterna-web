@@ -1,0 +1,1458 @@
+[
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.13
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.06
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.34
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.31
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.4
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.67
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.91
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.98
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 10.41
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 10.61
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 10.75
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 11.98
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 11,
+  "rounds": 4,
+  "sec": 14.5
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 16.16
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 16.66
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 14,
+  "rounds": 5,
+  "sec": 17.54
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.8
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "turns": 15,
+  "rounds": 5,
+  "sec": 19.04
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 20.43
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 11.4
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "turns": 15,
+  "rounds": 5,
+  "sec": 22.17
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 22.79
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 11,
+  "rounds": 4,
+  "sec": 13.62
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 23.24
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 23.39
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "turns": 18,
+  "rounds": 6,
+  "sec": 23.67
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.34
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 25.13
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 25.19
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 20,
+  "rounds": 7,
+  "sec": 25.23
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 16.12
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 9.43
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 12.41
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 16,
+  "rounds": 6,
+  "sec": 18.75
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.91
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 22.07
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 20,
+  "rounds": 7,
+  "sec": 23.96
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 16,
+  "rounds": 6,
+  "sec": 21.64
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 24.62
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.91
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 12.25
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 14,
+  "rounds": 5,
+  "sec": 18
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "turns": 21,
+  "rounds": 7,
+  "sec": 27.71
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 13.24
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "turns": 12,
+  "rounds": 4,
+  "sec": 14.21
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 20.64
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 16,
+  "rounds": 6,
+  "sec": 19.43
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 23,
+  "rounds": 8,
+  "sec": 31.1
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 20,
+  "rounds": 7,
+  "sec": 29.76
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "turns": 15,
+  "rounds": 5,
+  "sec": 18.05
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.56
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 15.04
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 13.43
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.49
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.84
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 23,
+  "rounds": 8,
+  "sec": 30.04
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 20,
+  "rounds": 7,
+  "sec": 23.52
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.7
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "turns": 15,
+  "rounds": 5,
+  "sec": 17.37
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 19,
+  "rounds": 7,
+  "sec": 24.28
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 20,
+  "rounds": 7,
+  "sec": 23.75
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.55
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 26,
+  "rounds": 9,
+  "sec": 29.48
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "turns": 15,
+  "rounds": 5,
+  "sec": 18.11
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 22,
+  "rounds": 8,
+  "sec": 29.03
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 14,
+  "rounds": 5,
+  "sec": 18.45
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 23,
+  "rounds": 8,
+  "sec": 29.38
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.21
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 7.82
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 14.87
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 23,
+  "rounds": 8,
+  "sec": 27.33
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 16,
+  "rounds": 6,
+  "sec": 17.32
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 10.99
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 22.24
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 20.37
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 14.64
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 8.04
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 16,
+  "rounds": 6,
+  "sec": 19.76
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 7.28
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 19,
+  "rounds": 7,
+  "sec": 20.25
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "turns": 18,
+  "rounds": 6,
+  "sec": 20.56
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 8.3
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 6.23
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 12.35
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 11.07
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 5.89
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 13,
+  "rounds": 5,
+  "sec": 10.51
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 6.55
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "turns": 15,
+  "rounds": 5,
+  "sec": 14.52
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 19.22
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 29,
+  "rounds": 10,
+  "sec": 35.45
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 10,
+  "rounds": 4,
+  "sec": 7.93
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 14,
+  "rounds": 5,
+  "sec": 12.55
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 17.96
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 4.68
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 14,
+  "rounds": 5,
+  "sec": 10.53
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 8,
+  "rounds": 3,
+  "sec": 4.57
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "turns": 18,
+  "rounds": 6,
+  "sec": 13.99
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 17,
+  "rounds": 6,
+  "sec": 11.38
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "turns": 14,
+  "rounds": 5,
+  "sec": 5.88
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 25,
+  "rounds": 9,
+  "sec": 19.16
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "turns": 23,
+  "rounds": 8,
+  "sec": 14.26
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "Stone Minion captured Water",
+  "turns": 15,
+  "rounds": 5,
+  "sec": 4.99
+ },
+ {
+  "mode": "ffa3",
+  "seats": "mcts",
+  "iters": 1000,
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "turns": 16,
+  "rounds": 6,
+  "sec": 5.52
+ }
+]

@@ -1,0 +1,102 @@
+{
+  "headline": {
+    "setup": "h2h depth: fire=planner2 vs planner",
+    "title": "Best estimate: Fire is too strong and Earth too weak",
+    "text": "With each Elemental played by the strongest bot found for it (Fire looks two turns ahead; Earth and Water look one turn ahead and block every win they can see), Fire wins most games — about half by placing all 12 Fire tokens and half by capturing Earth. Earth almost never wins. Treat the exact numbers as a stage in an arms race rather than a final verdict (see <em>How the results moved</em>), but the direction has held up through every bot improvement."
+  },
+  "findings": [
+    "<b>Earth is the weak Elemental.</b> Once its opponents play competently (every setup from step 3 on), Earth wins 0.5–10% of games. Its Forest win rarely comes together, and Fire both hunts it (Firestorm lets Fire lay a path of Fire and walk along it, so its real reach is much longer than it looks) and out-races it on tokens.",
+    "<b>Fire's token win is hard to stop.</b> Fire places up to 4 Fire a turn (start of turn + Firestorm), while Earth and Water remove about 1 each per turn even when they try hard (measured: bots remove close to the maximum possible each turn). The Mountain bomb — Raise Mountain next to Fire, then Landslide it — is the best counter and the bots use it, but it is not enough on its own.",
+    "<b>Water vs. Fire is decided by skill.</b> Water's start of turn teleports to any Lake or Fog, so every Lake is a launch point: by round 3–4 a well-played Water reaches almost the whole board and can corner Fire. A Fire that thinks two turns ahead escapes that net; a Fire that thinks one turn ahead does not. Expect results between these two Elementals to swing a lot with player experience.",
+    "<b>Rule changes that help most</b> (strongest bot mix): capping Firestorm at 2 Fire brings Fire from 86% to 55%; giving Earth a 2-Forest win plus Uproot 4 brings Fire to 60% and Earth to 17%. Fire's bonus movement threshold (4 → 3 tokens) makes no difference. <b>Combining both changes did not add up</b> (Fire 77%): with an easier Forest win, Earth plays more boldly and gets captured more often. Variant results show direction, not final numbers — playtest the promising ones.",
+    "<b>Games are short:</b> a median of 5–6 rounds (each Elemental taking a turn is one round)."
+  ],
+  "sections": [
+    {
+      "title": "Rule variants (strongest bot mix)",
+      "text": "Fire uses the two-turn planner, Earth and Water the one-turn planner. One rule changed at a time; simulation only — the app is unchanged. Hover a bar for exact numbers and confidence ranges.",
+      "kind": "shares",
+      "setups": [
+        "h2h depth: fire=planner2 vs planner",
+        "Best mix · Fire: Firestorm max 2",
+        "Best mix · Fire: bonus movement at 3",
+        "Best mix · Earth: 2 Forests to win",
+        "Best mix · Earth: Uproot 4 (5 with Forest)",
+        "Best mix · Earth: 2 Forests + Uproot 4",
+        "Best mix · Firestorm 2 + Earth 2 Forests + Uproot 4"
+      ],
+      "names": {
+        "h2h depth: fire=planner2 vs planner": "Current rules"
+      }
+    },
+    {
+      "title": "How the results moved as the bots got smarter",
+      "text": "The same game played by better and better bots. Step 1: evaluation built from your Beware!/Hint! notes. Step 2: + attacking the prey and blocking every opponent who could win next turn. Step 3: + the Mountain bomb. v2: + pressure (squeezing the prey's safe escape hexes). Planner2: looks one more opponent turn ahead. Each improvement shifted the Water/Fire balance towards whoever got the smarter play — Earth stayed low throughout.",
+      "kind": "shares",
+      "setups": [
+        "Step 1 · Planner",
+        "Step 2 · Planner",
+        "Step 3 · Planner",
+        "Planner (v2)",
+        "Planner2 (two-turn, v2)",
+        "Step 1 · MCTS 4k",
+        "Step 2 · MCTS 4k",
+        "Step 3 · MCTS 4k",
+        "MCTS 4k (v2)"
+      ]
+    },
+    {
+      "title": "Which bot plays each Elemental best",
+      "text": "Head-to-head: one Elemental gets a different bot while the other two keep theirs. If its win rate goes up, that bot plays it better. Two-turn look-ahead transforms Fire (20% → 88% against one-turn opponents); Water does better with the one-turn planner; Earth wins rarely whichever bot plays it.",
+      "kind": "shares",
+      "setups": [
+        "Planner (v2)",
+        "h2h depth: fire=planner2 vs planner",
+        "h2h depth: water=planner2 vs planner",
+        "h2h depth: earth=planner2 vs planner",
+        "Planner2 (two-turn, v2)",
+        "h2h depth: fire=planner vs planner2",
+        "h2h depth: water=planner vs planner2",
+        "h2h depth: earth=planner vs planner2"
+      ],
+      "names": {
+        "Planner (v2)": "All one-turn planner",
+        "h2h depth: fire=planner2 vs planner": "Fire two-turn, others one-turn",
+        "h2h depth: water=planner2 vs planner": "Water two-turn, others one-turn",
+        "h2h depth: earth=planner2 vs planner": "Earth two-turn, others one-turn",
+        "Planner2 (two-turn, v2)": "All two-turn planner",
+        "h2h depth: fire=planner vs planner2": "Fire one-turn, others two-turn",
+        "h2h depth: water=planner vs planner2": "Water one-turn, others two-turn",
+        "h2h depth: earth=planner vs planner2": "Earth one-turn, others two-turn"
+      }
+    },
+    {
+      "title": "How games are won (strongest bot mix, current rules)",
+      "kind": "reasons",
+      "setups": [
+        "h2h depth: fire=planner2 vs planner"
+      ]
+    },
+    {
+      "title": "Game length (strongest bot mix, current rules)",
+      "kind": "length",
+      "setups": [
+        "h2h depth: fire=planner2 vs planner"
+      ]
+    }
+  ],
+  "method": "<p><b>Rules engine.</b> The bots play a compact re-implementation of the game (<code>sim/fast/</code>) that is checked move by move against the app's own game logic (<code>src/game/</code>): over 34,000 random games and 2 million decisions, every option list and every position matched exactly. It covers the 3-player game from Scenario 1 (Earth starts) without Special Ability cards. Rule variants exist only in the simulation.</p><p><b>Bots.</b> The <i>planner</i> lists every distinct way its turn can end, takes a win if one exists, and otherwise keeps only positions where the next opponent cannot win on their turn (checked exactly, by searching that opponent's whole turn) — this is how bots block each other, including a third player's Forest or token win. Among safe positions it picks the best by an evaluation built from your player-aid hints: who is within reach of whom, how many safe escape hexes the prey has left, Forest and Fire-token progress, and Fire tokens Earth is set up to destroy (Mountain bomb, Stone Minion). The <i>two-turn planner</i> also plays out the next opponent's best reply before deciding. <i>MCTS</i> is a tree search over single decisions using the same evaluation.</p><p><b>Numbers.</b> Win shares come with a 95% confidence range (±) from the number of games. 300 games gives roughly ±5 points.</p>",
+  "caveats": [
+    "The bots are good but not expert: the strongest looks two turns ahead. Every improvement so far moved the Water/Fire balance, so a stronger Water might claw back some of Fire's lead. Earth's weakness, however, has not changed with any improvement since step 3.",
+    "Only Scenario 1 (Earth moves first), only the 3-player game, and no Special Ability cards. Special cards add swingy movement that could help the weaker Elementals.",
+    "Rule variants were tested with the same bots, whose evaluation was tuned on the current rules; a variant could favour different strategies the bots don't know.",
+    "Human players are not bots: a careless Water or a careful Earth would change these numbers. The report shows what happens when all three play well and alike."
+  ],
+  "bugs": [
+    "<b>Raise Mountain</b> placed two Mountains while taking only one from the supply (also inflating Landslide's range). Fixed.",
+    "<b>Fire placed under Water:</b> Fire's start of turn, Firestorm and Firewall could put Fire on Water's hex. Now only Earth's hex (or an empty hex / a Forest) can be set alight. Fixed.",
+    "<b>Raise Mountain with all Mountains out</b> and <b>Conjure Lakes with an empty supply</b> did nothing useful; they now move a Mountain / up to 2 Lakes, as you decided. Fixed.",
+    "<b>Special card moves</b> could end on illegal hexes and skipped landing effects; now they must land legally and trigger all landing effects. Fog no longer stops Water. Fixed.",
+    "<b>Firewall now burns Forests</b> (printed rule: Fire's actions may place Fire on a Forest); the app used to skip them. Please confirm this is intended."
+  ]
+}

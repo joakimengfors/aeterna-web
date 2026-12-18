@@ -1,0 +1,5702 @@
+[
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 1.65
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 2.31
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 2.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 4.93
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 19,
+  "rounds": 7,
+  "sec": 6.72
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 25,
+  "rounds": 9,
+  "sec": 5.11
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 19,
+  "rounds": 7,
+  "sec": 8.44
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 8.93
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 1.89
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 5.53
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 13.68
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 12.69
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 3.43
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 37.32
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 29.58
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 44,
+  "rounds": 15,
+  "sec": 57.57
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 52.85
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 68.28
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 70.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 9.63
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 4.43
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 6.12
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 75.72
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 6,
+  "turns": 35,
+  "rounds": 12,
+  "sec": 73.78
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 76.36
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 10,
+  "rounds": 4,
+  "sec": 2.14
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 86.8
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 5,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 74.86
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 47.68
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 17.96
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 15.06
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 18.4
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 76.44
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 7.27
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 32.59
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "Earth trapped",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 5.6
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 69.98
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 38.36
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 13.36
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 9.5
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 24,
+  "rounds": 8,
+  "sec": 26.44
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 11.1
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 13,
+  "rounds": 5,
+  "sec": 3.95
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 10.3
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 2.17
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 17.13
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 8.09
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 17.76
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 82.82
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "Stone Minion captured Water",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 36.41
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 47,
+  "rounds": 16,
+  "sec": 66.95
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 5.57
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 4.54
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 18.65
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 40.43
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 6,
+  "turns": 24,
+  "rounds": 8,
+  "sec": 66.43
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 77.34
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 7.16
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 25,
+  "rounds": 9,
+  "sec": 13.81
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 41,
+  "rounds": 14,
+  "sec": 48.98
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 4.24
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "unstoppableTurns": 2,
+  "budgetHits": 6,
+  "turns": 24,
+  "rounds": 8,
+  "sec": 90.79
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 45.11
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 25.62
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 15.3
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 74.06
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 3.96
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 72.42
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 15.43
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 35.38
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 30.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 71.93
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 26.22
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 33.34
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 13,
+  "rounds": 5,
+  "sec": 1.02
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 37.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 35.61
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 42.1
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 11.58
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 1.53
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 4.11
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 5,
+  "rounds": 2,
+  "sec": 8.35
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 5,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 92.6
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 14.51
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 58.02
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 43.2
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 69.96
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 74.03
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 4.27
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 18.1
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 39.28
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 76.77
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 34.7
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 84.14
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 0,
+  "turns": 13,
+  "rounds": 5,
+  "sec": 7.59
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 66.11
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 126.38
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 0.61
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 30,
+  "rounds": 10,
+  "sec": 80.62
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 95.21
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 18.85
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 35,
+  "rounds": 12,
+  "sec": 60.26
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 33.38
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 81.67
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 9,
+  "rounds": 3,
+  "sec": 0.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 2.84
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 35,
+  "rounds": 12,
+  "sec": 244.76
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 15.65
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 88.14
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 31.8
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 124.57
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 5,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 87.62
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 66.3
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 4.69
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 1.68
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 12.46
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 110.96
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 10.67
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 85.07
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 10.11
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 53.45
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 15.77
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 51.3
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 89.44
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 4.24
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 5,
+  "turns": 41,
+  "rounds": 14,
+  "sec": 110.02
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 35,
+  "rounds": 12,
+  "sec": 97.12
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 30,
+  "rounds": 10,
+  "sec": 34.68
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 4.04
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 9,
+  "rounds": 3,
+  "sec": 0.44
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 126.57
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 16.84
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 6,
+  "turns": 54,
+  "rounds": 18,
+  "sec": 266.75
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 0.63
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 99.53
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 27,
+  "rounds": 9,
+  "sec": 19.92
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 10,
+  "rounds": 4,
+  "sec": 0.73
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 9,
+  "rounds": 3,
+  "sec": 0.79
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 184.15
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 5.15
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 29.41
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 12.96
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 21.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 106.31
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 12.46
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 110.42
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 84.22
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 12.89
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 106.67
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 14.58
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 6.8
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 63.83
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 0,
+  "turns": 10,
+  "rounds": 4,
+  "sec": 4.71
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 120.99
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 34,
+  "rounds": 12,
+  "sec": 55.64
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 9.12
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 14
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 80.39
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 3.47
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 9,
+  "rounds": 3,
+  "sec": 21.27
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 1.43
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 15.11
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 25.47
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 13,
+  "rounds": 5,
+  "sec": 9.05
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 13,
+  "rounds": 5,
+  "sec": 7.56
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 2.22
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 177.32
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 36,
+  "rounds": 12,
+  "sec": 24.95
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "Earth trapped",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 26.98
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 33,
+  "rounds": 11,
+  "sec": 20.68
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 19.82
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 124.2
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 0,
+  "turns": 10,
+  "rounds": 4,
+  "sec": 0.58
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 102.91
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 18.49
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 97.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 2.26
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 10.49
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 4.94
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 0.74
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 62.74
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 3,
+  "budgetHits": 6,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 287.46
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 34,
+  "rounds": 12,
+  "sec": 32.78
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 82.11
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 193.57
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 38.75
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 11.58
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 1.17
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 5.92
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 37.14
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 10.36
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 31.36
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 2.38
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 3.3
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 40.03
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "unstoppableTurns": 3,
+  "budgetHits": 2,
+  "turns": 24,
+  "rounds": 8,
+  "sec": 13.31
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 31.04
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 1.56
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 30,
+  "rounds": 10,
+  "sec": 70.51
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 46.08
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 11.13
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 2.03
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 31.99
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 3.36
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 5.41
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 91.66
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 101
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 0.91
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 106.13
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 9,
+  "rounds": 3,
+  "sec": 0.73
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 41.63
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 68.04
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 50.09
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 27,
+  "rounds": 9,
+  "sec": 135.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 0.85
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 85.09
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 4
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 36.96
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 12.88
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 37.82
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 0,
+  "turns": 19,
+  "rounds": 7,
+  "sec": 12.31
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 35,
+  "rounds": 12,
+  "sec": 78.25
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 7.52
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 4.85
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 30.89
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 23.83
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 62.87
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 36.04
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 107.52
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 57.08
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 7.93
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 27,
+  "rounds": 9,
+  "sec": 17.39
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 20.09
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 0.9
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 27,
+  "rounds": 9,
+  "sec": 8
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 11.48
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 27,
+  "rounds": 9,
+  "sec": 36.55
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 36.96
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 33.6
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 171
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 0,
+  "turns": 10,
+  "rounds": 4,
+  "sec": 1.13
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 24,
+  "rounds": 8,
+  "sec": 42.51
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 2.76
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 1.21
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 0.99
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 1.09
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 20.83
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 140.41
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 37.37
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 7.23
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 55.7
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 35.64
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 10.35
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 60.36
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 48.86
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 63.43
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 3.01
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 8.22
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 46.41
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 4.44
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 35,
+  "rounds": 12,
+  "sec": 167.07
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 18,
+  "rounds": 6,
+  "sec": 0.98
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 77.25
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 92.59
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 21.28
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 49.41
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 0.57
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 65.81
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 46.91
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 2.62
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 37.86
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 8.21
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 88.74
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 5.76
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 1.08
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 87.13
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 73.24
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 27,
+  "rounds": 9,
+  "sec": 6.54
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 51.63
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 58.7
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 16
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 0,
+  "turns": 25,
+  "rounds": 9,
+  "sec": 5.2
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 1.5
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 15,
+  "rounds": 5,
+  "sec": 23.15
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "3 Forests",
+  "unstoppableTurns": 2,
+  "budgetHits": 1,
+  "turns": 21,
+  "rounds": 7,
+  "sec": 2.3
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "water",
+  "winners": [
+   "water"
+  ],
+  "draw": false,
+  "reason": "captured Fire",
+  "unstoppableTurns": 2,
+  "budgetHits": 5,
+  "turns": 40,
+  "rounds": 14,
+  "sec": 115.23
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 11,
+  "rounds": 4,
+  "sec": 3.02
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "earth",
+  "winners": [
+   "earth"
+  ],
+  "draw": false,
+  "reason": "captured Water",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 12,
+  "rounds": 4,
+  "sec": 4.94
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 18.93
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 4,
+  "turns": 29,
+  "rounds": 10,
+  "sec": 52.19
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 7.02
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 8.47
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 14,
+  "rounds": 5,
+  "sec": 1.27
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 17,
+  "rounds": 6,
+  "sec": 31.28
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 5,
+  "turns": 35,
+  "rounds": 12,
+  "sec": 202.71
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "captured Earth",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 10.78
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 32,
+  "rounds": 11,
+  "sec": 54.09
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 5,
+  "turns": 20,
+  "rounds": 7,
+  "sec": 35.13
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 3,
+  "turns": 26,
+  "rounds": 9,
+  "sec": 60.7
+ },
+ {
+  "mode": "ffa3",
+  "bot": "planner",
+  "seatBots": "",
+  "seats": "all",
+  "iters": 3000,
+  "engine": "fast",
+  "winner": "fire",
+  "winners": [
+   "fire"
+  ],
+  "draw": false,
+  "reason": "all Fire placed",
+  "unstoppableTurns": 2,
+  "budgetHits": 2,
+  "turns": 23,
+  "rounds": 8,
+  "sec": 7.9
+ }
+]

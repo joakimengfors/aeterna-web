@@ -38,6 +38,7 @@ export class TurnManager {
       case 'water': return 'Nitsuji';
       case 'fire': return 'Krakatoa';
       case 'aeterna': return 'Aeterna';
+      case 'air': return 'Aethora';
     }
   }
 }

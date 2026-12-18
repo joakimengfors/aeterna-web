@@ -4,17 +4,48 @@
 
 import type { GameState } from './GameState';
 import type { ElementalType } from './types';
+import { getTeam } from './types';
 import { getNeighbors } from './HexGrid';
 
 export function checkWinConditions(state: GameState): ElementalType | null {
+  if (state.isTeams) return checkTeamWin(state);
   // Earth wins: captured Water, or 3 Forests on board
   if (checkEarthWin(state)) return 'earth';
   // Water wins: captured Fire, or Fire is trapped
   if (checkWaterWin(state)) return 'water';
-  // Fire wins: captured Earth, trapped Earth, or 12 fire tokens on board
+  // Fire wins: captured Earth, trapped Earth, or all 11 fire tokens on board
   if (checkFireWin(state)) return 'fire';
   // Aeterna wins: all powers equal at SOT, or deck exhausted (4-player only)
   if (state.is4Player && checkAeternaWin(state)) return 'aeterna';
+  return null;
+}
+
+/**
+ * 2v2 variant. The returned elemental identifies the winning team:
+ * 'earth' / 'water' = Water + Earth, 'fire' = Fire + Air.
+ * - Water + Earth win by capturing the Fire elemental.
+ * - Fire + Air win by placing all Fire tokens or capturing the Earth elemental.
+ */
+function checkTeamWin(state: GameState): ElementalType | null {
+  const earth = state.getPlayer('earth');
+  const water = state.getPlayer('water');
+  const fire = state.getPlayer('fire');
+
+  // Water on Fire's hex: Water captures Fire
+  if (water.hexId === fire.hexId) return 'water';
+
+  // Stone Minion on Fire's hex: Earth captures Fire
+  const minionHex = state.getStoneMinionHex();
+  if (minionHex !== null && minionHex === fire.hexId) return 'earth';
+
+  // Earth and Fire on the same hex: whoever's team is acting made the capture
+  if (earth.hexId === fire.hexId) {
+    return getTeam(state.currentPlayer) === 'tide' ? 'earth' : 'fire';
+  }
+
+  // All Fire tokens placed
+  if (state.countTokensOnBoard('fire') >= 11) return 'fire';
+
   return null;
 }
 
@@ -55,8 +86,8 @@ function checkFireWin(state: GameState): boolean {
   // Capture: Fire on Earth's hex
   if (fire.hexId === earth.hexId) return true;
 
-  // 12 fire tokens on board
-  if (state.countTokensOnBoard('fire') >= 12) return true;
+  // all 11 fire tokens on board
+  if (state.countTokensOnBoard('fire') >= 11) return true;
 
   // Earth trapped (checked during forced movement)
 

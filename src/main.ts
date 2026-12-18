@@ -10,7 +10,7 @@ import { GameDialog } from './ui/GameDialog';
 import { HexInteraction } from './ui/HexInteraction';
 import { MainMenu } from './ui/MainMenu';
 import { NetworkController } from './network/NetworkController';
-import type { ElementalType } from './game/types';
+import type { ElementalType, GameMode } from './game/types';
 import './assets/styles.css';
 
 // Default signaling server URL — override via ?server= query param
@@ -28,13 +28,13 @@ function init() {
   let network: NetworkController | null = null;
 
   const menu = new MainMenu(menuEl, {
-    onLocalPlay: (playerCount: number) => {
+    onLocalPlay: (playerCount: number, mode: GameMode) => {
       menu.hide();
       gameLayout.style.display = '';
-      startLocalGame(playerCount);
+      startLocalGame(playerCount, mode);
     },
 
-    onHostGame: async (_playerCount: number) => {
+    onHostGame: async (_playerCount: number, _mode: GameMode) => {
       try {
         network = new NetworkController(getSignalingUrl(), 'host');
         network.onLobbyUpdate((lobby) => {
@@ -87,7 +87,9 @@ function init() {
       const expectedPlayers = lobby.players.length;
       if (Object.keys(assignments).length !== expectedPlayers) return;
 
-      const state = new GameState(expectedPlayers);
+      // Someone playing Air means the 2v2 variant (Water + Earth vs Fire + Air)
+      const mode: GameMode = Object.values(assignments).includes('air') ? 'teams' : 'standard';
+      const state = new GameState(expectedPlayers, mode);
       state.localPlayer = assignments[lobby.hostId];
       network.startGame(state, assignments);
 
@@ -103,8 +105,8 @@ function init() {
     },
   });
 
-  function startLocalGame(playerCount = 3) {
-    const state = new GameState(playerCount);
+  function startLocalGame(playerCount = 3, mode: GameMode = 'standard') {
+    const state = new GameState(playerCount, mode);
     const topBarEl = document.getElementById('top-bar')!;
     const leftPanelEl = document.getElementById('left-panel')!;
     const mapAreaEl = document.getElementById('map-area')!;

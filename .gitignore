@@ -1,3 +1,12 @@
 node_modules/
 dist/
 nul
+signaling-worker/.wrangler/
+__pycache__/
+
+# physical prototype: generated files (rebuild with the scripts)
+physical prototype/_preview_*.png
+physical prototype/boards/psd/
+physical prototype/boards/src/.cache/
+physical prototype/special cards/out/psd/
+physical prototype/map/*.psd

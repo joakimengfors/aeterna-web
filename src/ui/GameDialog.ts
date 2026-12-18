@@ -10,6 +10,7 @@ const SOT_HTML: Record<ElementalType, string> = {
   water: 'Move <img class="token-inline" src="assets/meeples/water-elemental.png"> up to 1 hex <span class="or-text">or</span> teleport to any hex containing a <img class="token-inline" src="assets/tokens/lake-token.png"> or <img class="token-inline" src="assets/tokens/fog.png">.',
   fire: 'Place a <img class="token-inline" src="assets/tokens/fire-token.png"> under you <span class="or-text">or</span> place a <img class="token-inline" src="assets/tokens/fire-token.png"> on an empty hex next to an existing <img class="token-inline" src="assets/tokens/fire-token.png">.',
   aeterna: 'Duplicate a token on the board — pick a token, then choose an empty hex within 2 range.',
+  air: 'Remove all but one <img class="token-inline" src="assets/meeples/air-elemental.png" alt="Aethora">. Then move the compass <span class="or-text">or</span> spread 1 <img class="token-inline" src="assets/tokens/fire-token.png"> in the direction of the wind.',
 };
 
 const ACTION_HTML: Record<string, string> = {
@@ -29,6 +30,10 @@ const ACTION_HTML: Record<string, string> = {
   'ash-to-lush': 'Place a <img class="token-inline" src="assets/tokens/fire-token.png"> from Fire\'s supply on an empty hex.',
   'bark-and-bough': 'Place a <img class="token-inline" src="assets/tokens/forest-token.png"> from Earth\'s supply on an empty hex.',
   'aeternas-favor': 'Remove the action cooldown from one Elemental\'s ability.',
+  'wind-shear': 'Add a second <img class="meeple-inline" src="assets/meeples/air-elemental.png"> to your hex, then move each of them up to 3 hexes.',
+  'tempest-barrier': '<img class="meeple-inline" src="assets/meeples/air-elemental.png"> up to 1 hex.<br><br>Block <img class="meeple-inline" src="assets/meeples/water-elemental.png"> &amp; <img class="meeple-inline" src="assets/meeples/earth-elemental.png"> from entering your hex until your next turn.',
+  'gale-force': 'Add a second <img class="meeple-inline" src="assets/meeples/air-elemental.png"> to your hex, then move one up to 4 hexes in the direction of the wind.',
+  'change-bearing': 'Move all <img class="token-inline" src="assets/tokens/fog.png"> up to 2 hexes in the direction of the wind.',
 };
 
 const ABILITY_ICONS: Record<string, { image: string; pos: string }> = {
@@ -247,12 +252,13 @@ export class GameDialog {
   showVictory(state: GameState, options: { onRematch: () => void; onReturnToMenu: () => void; onReturnToLobby?: () => void }) {
     this.cancelCallback = null;
     const winner = state.winner!;
-    const names: Record<ElementalType, string> = { earth: 'Kaijom', water: 'Nitsuji', fire: 'Krakatoa', aeterna: 'Aeterna' };
+    const names: Record<ElementalType, string> = { earth: 'Kaijom', water: 'Nitsuji', fire: 'Krakatoa', aeterna: 'Aeterna', air: 'Aethora' };
     const portraits: Record<ElementalType, string> = {
       earth: 'assets/characters/elementals_illustration (earth).png',
       water: 'assets/characters/elementals_illustration (water).png',
       fire: 'assets/characters/elementals_illustration (fire).png',
       aeterna: 'assets/characters/elementals_illustration (aeterna).png',
+      air: 'assets/characters/elementals_illustration (air).png',
     };
 
     // Determine win reason
@@ -261,7 +267,7 @@ export class GameDialog {
     // Gather stats
     const turns = state.turnNumber;
     const totalMoves = state.log.length;
-    const tokenStats: Record<ElementalType, number> = { earth: 0, water: 0, fire: 0, aeterna: 0 };
+    const tokenStats: Record<ElementalType, number> = { earth: 0, water: 0, fire: 0, aeterna: 0, air: 0 };
     for (const hex of state.board.values()) {
       tokenStats.earth += hex.tokens.filter(t => t === 'forest' || t === 'mountain').length;
       tokenStats.water += hex.tokens.filter(t => t === 'lake' || t === 'fog').length;
@@ -276,7 +282,7 @@ export class GameDialog {
         <div class="victory-portrait">
           <img src="${portraits[winner]}" alt="${names[winner]}">
         </div>
-        <div class="victory-name">${names[winner]}</div>
+        <div class="victory-name">${state.isTeams ? (winner === 'fire' ? 'Krakatoa &amp; Aethora' : 'Nitsuji &amp; Kaijom') : names[winner]}</div>
         <div class="victory-reason">${reason}</div>
         <div class="victory-stats">
           <div class="victory-stat">
@@ -346,6 +352,18 @@ export class GameDialog {
     const fire = state.getPlayer('fire');
     const minionHex = state.getStoneMinionHex();
 
+    if (state.isTeams) {
+      if (winner === 'fire') {
+        if (fire.hexId === earth.hexId) return 'Captured Kaijom';
+        if (state.countTokensOnBoard('fire') >= 11) return 'Placed all 11 Fire tokens';
+        return 'Kaijom was trapped';
+      }
+      if (water.hexId === fire.hexId) return 'Nitsuji captured Krakatoa';
+      if (earth.hexId === fire.hexId) return 'Kaijom captured Krakatoa';
+      if (minionHex !== null && minionHex === fire.hexId) return 'Stone Minion captured Krakatoa';
+      return 'Krakatoa was trapped';
+    }
+
     if (winner === 'earth') {
       if (earth.hexId === water.hexId) return 'Captured Nitsuji';
       if (minionHex !== null && minionHex === water.hexId) return 'Stone Minion captured Nitsuji';
@@ -357,7 +375,7 @@ export class GameDialog {
     }
     if (winner === 'fire') {
       if (fire.hexId === earth.hexId) return 'Captured Kaijom';
-      if (state.countTokensOnBoard('fire') >= 12) return 'Spread 12 Fire tokens';
+      if (state.countTokensOnBoard('fire') >= 11) return 'Spread 11 Fire tokens';
       return 'Kaijom was trapped';
     }
     if (winner === 'aeterna') {
@@ -371,7 +389,7 @@ export class GameDialog {
   }
 
   setTheme(elementalType: ElementalType) {
-    this.overlay.classList.remove('theme-earth', 'theme-water', 'theme-fire', 'theme-aeterna');
+    this.overlay.classList.remove('theme-earth', 'theme-water', 'theme-fire', 'theme-aeterna', 'theme-air');
     this.overlay.classList.add(`theme-${elementalType}`);
   }
 

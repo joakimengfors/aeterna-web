@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeterna Balance Report</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #fcfcfb; --ink: #1e1d1b; --ink-2: #4a4843; --muted: #77746d;
+    --line: #e2ded5; --grid: #ece8e0; --accent: #8a6a12;
+    --earth: #4f8a1f; --water: #2b78c9; --fire: #d9531e; --draw: #9a968d;
+    --tip-bg: #1e1d1b; --tip-ink: #f6f4ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121211; --surface: #1a1a19; --ink: #ecebe7; --ink-2: #c3c0b8; --muted: #918d84;
+      --line: #2e2d2a; --grid: #262523; --accent: #e0bd5a;
+      --earth: #6aa437; --water: #4c98e0; --fire: #e8662e; --draw: #6f6c66;
+      --tip-bg: #ecebe7; --tip-ink: #1a1a19;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121211; --surface: #1a1a19; --ink: #ecebe7; --ink-2: #c3c0b8; --muted: #918d84;
+    --line: #2e2d2a; --grid: #262523; --accent: #e0bd5a;
+    --earth: #6aa437; --water: #4c98e0; --fire: #e8662e; --draw: #6f6c66;
+    --tip-bg: #ecebe7; --tip-ink: #1a1a19;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 1.9em; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--muted); }
+  h2 { margin: 44px 0 6px; font-size: 1.3em; }
+  h3 { margin: 22px 0 6px; font-size: 1.05em; }
+  p { margin: 8px 0; color: var(--ink-2); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 6px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .tile .name { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-2); }
+  .tile .num { font-size: 2.2em; font-weight: 700; letter-spacing: -.02em; margin-top: 2px; }
+  .tile .sub { color: var(--muted); font-size: .88em; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .88em; color: var(--ink-2); margin: 4px 0 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .rows { display: grid; gap: 10px; }
+  .row { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; gap: 12px; align-items: center; }
+  .row .label { font-size: .88em; color: var(--ink-2); line-height: 1.3; }
+  .row .label small { display: block; color: var(--muted); }
+  .bar { display: flex; height: 26px; gap: 2px; }
+  .seg { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; font-size: .78em; font-weight: 600; color: #fff; min-width: 0; overflow: hidden; cursor: default; }
+  .seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; }
+  .seg:only-child { border-radius: 4px; }
+  .seg:hover { filter: brightness(1.1); }
+  .axis { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; gap: 12px; font-size: .75em; color: var(--muted); }
+  .axis div:last-child { display: flex; justify-content: space-between; }
+  table { width: 100%; border-collapse: collapse; font-size: .88em; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  details { margin-top: 10px; } summary { cursor: pointer; color: var(--accent); font-size: .9em; }
+  .hist { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid var(--line); }
+  .hist div { flex: 1; background: var(--draw); border-radius: 3px 3px 0 0; min-height: 1px; }
+  .hist div:hover { background: var(--accent); }
+  .histx { display: flex; gap: 2px; font-size: .72em; color: var(--muted); } .histx span { flex: 1; text-align: center; }
+  .tip { position: fixed; pointer-events: none; background: var(--tip-bg); color: var(--tip-ink); padding: 7px 10px; border-radius: 8px; font-size: .82em; line-height: 1.4; max-width: 280px; opacity: 0; transition: opacity .08s; z-index: 10; }
+  ul { padding-left: 20px; color: var(--ink-2); } li { margin: 5px 0; }
+  .muted { color: var(--muted); }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: .78em; color: var(--muted); }
+  select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); max-width: 100%; }
+  @media (max-width: 640px) {
+    main { padding: 20px 16px 48px; }
+    .hero { grid-template-columns: 1fr; }
+    .row, .axis { grid-template-columns: 1fr; gap: 4px; }
+    .axis div:first-child { display: none; }
+  }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="tip" id="tip"></div>
+<script>
+const DATA = /*__DATA__*/null;
+const EL = [
+  { k: 'earth', name: 'Earth', css: 'var(--earth)' },
+  { k: 'water', name: 'Water', css: 'var(--water)' },
+  { k: 'fire', name: 'Fire', css: 'var(--fire)' },
+  { k: 'draw', name: 'Draw', css: 'var(--draw)' },
+];
+const pct = p => (p * 100).toFixed(1) + '%';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const bySetup = Object.fromEntries(DATA.data.map(d => [d.setup, d]));
+const notes = DATA.notes || {};
+const app = document.getElementById('app');
+const tip = document.getElementById('tip');
+
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; moveTip(e); }
+function moveTip(e) {
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = e.clientY - h - pad;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip() { tip.style.opacity = 0; }
+
+function legend(withDraw) {
+  return `<div class="legend">${EL.filter(e => withDraw || e.k !== 'draw').map(e => `<span><i class="dot" style="background:${e.css}"></i>${e.name}</span>`).join('')}</div>`;
+}
+
+/** 100% stacked bars: one row per setup, segments Earth / Water / Fire (/ Draw). */
+function sharesChart(setups, opts = {}) {
+  const rows = setups.map(s => bySetup[s]).filter(Boolean);
+  if (!rows.length) return '<p class="muted">No games for this section yet.</p>';
+  const anyDraw = rows.some(d => d.shares.find(x => x.k === 'draw').wins > 0);
+  const id = 'c' + Math.random().toString(36).slice(2);
+  let html = legend(anyDraw) + `<div class="rows" id="${id}">`;
+  for (const d of rows) {
+    html += `<div class="row"><div class="label">${esc(opts.names?.[d.setup] ?? d.setup)}<small>${d.n} games · median ${d.medianRounds} rounds</small></div><div class="bar">`;
+    for (const e of EL) {
+      const s = d.shares.find(x => x.k === e.k);
+      if (!s || s.wins === 0) continue;
+      const label = s.p >= 0.09 ? Math.round(s.p * 100) + '%' : '';
+      html += `<div class="seg" style="flex:${s.p};background:${e.css}" data-tip="${esc(`<b>${e.name}</b>: ${pct(s.p)} ±${(s.ci * 100).toFixed(1)}<br>${s.wins} of ${d.n} games<br><span style='opacity:.7'>${d.setup}</span>`)}">${label}</div>`;
+    }
+    html += `</div></div>`;
+  }
+  html += `</div><div class="axis" style="margin-top:6px"><div></div><div><span>0%</span><span>50%</span><span>100%</span></div></div>`;
+  html += `<details><summary>Show as table</summary><table><tr><th>Setup</th><th class="num">Games</th>${EL.map(e => `<th class="num">${e.name}</th>`).join('')}<th class="num">Median rounds</th></tr>${
+    rows.map(d => `<tr><td>${esc(d.setup)}</td><td class="num">${d.n}</td>${EL.map(e => { const s = d.shares.find(x => x.k === e.k); return `<td class="num">${pct(s.p)} <span class="muted">±${(s.ci * 100).toFixed(1)}</span></td>`; }).join('')}<td class="num">${d.medianRounds}</td></tr>`).join('')
+  }</table></details>`;
+  return html;
+}
+
+function reasonsTable(setups) {
+  const rows = setups.map(s => bySetup[s]).filter(Boolean);
+  if (!rows.length) return '';
+  return rows.map(d => `<h3>${esc(d.setup)} <span class="pill">${d.n} games</span></h3><table><tr><th>How the game was won</th><th class="num">Games</th><th class="num">Share</th></tr>${
+    d.reasons.map(([r, n]) => `<tr><td>${esc(r.replace(/^(\w)/, c => c.toUpperCase()))}</td><td class="num">${n}</td><td class="num">${pct(n / d.n)}</td></tr>`).join('')}</table>`).join('');
+}
+
+function lengthChart(setup) {
+  const d = bySetup[setup];
+  if (!d) return '';
+  const max = Math.max(...Object.keys(d.hist).map(Number));
+  const top = Math.max(...Object.values(d.hist));
+  let bars = '', xs = '';
+  for (let r = 1; r <= max; r++) {
+    const n = d.hist[r] || 0;
+    bars += `<div style="height:${(n / top) * 100}%" data-tip="${esc(`<b>${r} round${r > 1 ? 's' : ''}</b><br>${n} games (${pct(n / d.n)})`)}"></div>`;
+    xs += `<span>${r}</span>`;
+  }
+  return `<div class="hist">${bars}</div><div class="histx">${xs}</div><p class="muted" style="font-size:.85em">Rounds per game (one round = each Elemental takes a turn). Median ${d.medianRounds}, mean ${d.meanRounds.toFixed(1)}.</p>`;
+}
+
+function render() {
+  const head = notes.headline || {};
+  const hd = bySetup[head.setup];
+  let html = `<header><h1>Aeterna: Clash of Elements — Balance Report</h1><p>3-player free-for-all · Scenario 1 · no Special Ability cards · ${DATA.totalGames.toLocaleString()} simulated games · generated ${new Date(DATA.generated).toLocaleString()}</p></header>`;
+
+  if (hd) {
+    html += `<h2>${esc(head.title || 'Best estimate')}</h2><p>${head.text || ''}</p><div class="hero">${EL.slice(0, 3).map(e => {
+      const s = hd.shares.find(x => x.k === e.k);
+      return `<div class="tile"><div class="name"><i class="dot" style="background:${e.css}"></i>${e.name}</div><div class="num">${Math.round(s.p * 100)}%</div><div class="sub">±${(s.ci * 100).toFixed(1)} · ${s.wins} of ${hd.n} games</div></div>`;
+    }).join('')}</div><p class="muted" style="font-size:.85em">Setup: ${esc(head.setup)}. ± is the 95% confidence range from the number of games.</p>`;
+  }
+
+  if (notes.findings?.length) html += `<h2>Key findings</h2><div class="card"><ul>${notes.findings.map(f => `<li>${f}</li>`).join('')}</ul></div>`;
+
+  for (const sec of notes.sections || []) {
+    html += `<h2>${esc(sec.title)}</h2>${sec.text ? `<p>${sec.text}</p>` : ''}<div class="card">`;
+    if (sec.kind === 'reasons') html += reasonsTable(sec.setups);
+    else if (sec.kind === 'length') html += lengthChart(sec.setups[0]);
+    else html += sharesChart(sec.setups, { names: sec.names });
+    html += `</div>`;
+  }
+
+  // Every setup, for reference
+  const used = new Set((notes.sections || []).flatMap(s => s.setups));
+  html += `<h2>All runs</h2><p>Every setup in the results file, grouped. Pick one to see its game lengths and how its games were won.</p><div class="card">${sharesChart(DATA.data.map(d => d.setup))}
+    <h3>Details</h3><select id="pick">${DATA.data.map(d => `<option>${esc(d.setup)}</option>`).join('')}</select><div id="picked"></div></div>`;
+
+  if (notes.method) html += `<h2>How the simulation works</h2><div class="card">${notes.method}</div>`;
+  if (notes.caveats?.length) html += `<h2>Caveats</h2><div class="card"><ul>${notes.caveats.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
+  if (notes.bugs?.length) html += `<h2>App bugs found by the simulation</h2><div class="card"><ul>${notes.bugs.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
+
+  app.innerHTML = html;
+  const pick = document.getElementById('pick');
+  const showPicked = () => { document.getElementById('picked').innerHTML = lengthChart(pick.value) + reasonsTable([pick.value]); };
+  pick.addEventListener('change', showPicked);
+  if (head.setup && bySetup[head.setup]) pick.value = head.setup;
+  showPicked();
+}
+
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (t) showTip(e, t.dataset.tip); });
+document.addEventListener('mousemove', e => { if (e.target.closest('[data-tip]')) moveTip(e); });
+document.addEventListener('mouseout', e => { if (e.target.closest('[data-tip]')) hideTip(); });
+render();
+</script>
+</body>
+</html>

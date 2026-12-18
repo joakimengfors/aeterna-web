@@ -129,7 +129,7 @@ export class GameRoom {
         hostId: playerId,
       });
     } else {
-      if (this.players.size >= 3) {
+      if (this.players.size >= 4) {
         this.sendToWs(server, { type: 'error', message: 'Room is full' });
         server.close(1000, 'Room full');
         return new Response(null, { status: 101, webSocket: client });

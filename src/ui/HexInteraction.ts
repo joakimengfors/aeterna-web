@@ -13,11 +13,11 @@ import { TopBar } from './TopBar';
 import { GameDialog } from './GameDialog';
 import type { ActionId, HexId, ElementalType } from '../game/types';
 import { getActionsForElemental } from '../game/types';
-import { getNeighbors, getLineHexes, isShore, ALL_HEX_IDS, getShortestPath, getPixelPos } from '../game/HexGrid';
+import { getNeighbors, getLineHexes, isShore, ALL_HEX_IDS, getShortestPath, getPixelPos, WIND_DIRECTIONS } from '../game/HexGrid';
 import type { NetworkController } from '../network/NetworkController';
 import type { TurnAnimationData } from '../network/types';
 
-const NAMES: Record<ElementalType, string> = { earth: 'Kaijom', water: 'Nitsuji', fire: 'Krakatoa', aeterna: 'Aeterna' };
+const NAMES: Record<ElementalType, string> = { earth: 'Kaijom', water: 'Nitsuji', fire: 'Krakatoa', aeterna: 'Aeterna', air: 'Aethora' };
 
 export class HexInteraction {
   private state: GameState;
@@ -50,6 +50,10 @@ export class HexInteraction {
 
   // Raise Mountain order state
   private raiseMountainPlaceFirst = false;
+  /** Raise Mountain with all Mountains placed: the Mountain picked up, waiting for its new hex. */
+  private raiseMountainFrom: HexId | null = null;
+  /** Conjure Lakes with an empty supply: the Lake picked up, waiting for its new hex. */
+  private conjureFrom: HexId | null = null;
 
   // Firestorm: snapshot of fire groups at start, track which have been extended
   private firestormGroups: { id: string; hexes: Set<HexId> }[] = [];
@@ -62,8 +66,14 @@ export class HexInteraction {
   // Mosey fog fix: save water hex before action execution
   private waterHexBeforeMosey: HexId | null = null;
 
-  // Animation: pending move animation to play after render
-  private pendingAnimation: { type: ElementalType | 'minion'; path: HexId[] } | null = null;
+  // Air (2v2): start-of-turn "keep one meeple" step, custom fog targets for Change Bearing, wind ride offer
+  private airSotKeepStep = false;
+  private fogTargetFn: ((fogHex: HexId) => HexId[]) | null = null;
+  private fogCancelable = false;
+  private windRideOffered = false;
+
+  // Animation: pending move animations to play (in order) after render
+  private pendingAnimations: { type: ElementalType | 'minion'; path: HexId[] }[] = [];
 
   // Collected animations for this turn (sent to remote players)
   private turnAnimations: TurnAnimationData[] = [];
@@ -250,7 +260,7 @@ export class HexInteraction {
 
       try {
         if (anim.kind === 'standee') {
-          await this.animateWithTabSafety(this.board.animateStandee(anim.entityType, anim.path));
+          await this.animateWithTabSafety(this.board.animateStandee(anim.entityType, anim.path, true));
         } else if (anim.kind === 'token') {
           await this.animateWithTabSafety(this.board.animateTokenMove(anim.tokenType, anim.from, anim.to));
         }
@@ -334,8 +344,17 @@ export class HexInteraction {
     this.state.pendingForcedMove = newState.pendingForcedMove;
     this.state.pendingFogMove = newState.pendingFogMove;
     this.state.playerCount = newState.playerCount;
+    this.state.mode = newState.mode;
+    this.state.airHexes = newState.airHexes;
+    this.state.windDir = newState.windDir;
+    this.state.tempestBarrier = newState.tempestBarrier;
+    this.state.turnStartHex = newState.turnStartHex;
 
     // Reset local interaction state
+    this.airSotKeepStep = false;
+    this.fogTargetFn = null;
+    this.fogCancelable = false;
+    this.windRideOffered = false;
     this.selectedAction = null;
     this.actionTargets = [];
     this.currentStep = 0;
@@ -427,7 +446,7 @@ export class HexInteraction {
       path = [fromHex, toHex];
     }
 
-    this.pendingAnimation = { type, path };
+    this.pendingAnimations.push({ type, path });
 
     // Collect for remote playback
     if (this.isMultiplayer) {
@@ -465,6 +484,14 @@ export class HexInteraction {
         this.queueMoveAnimation('fire', fire.hexId, fireMoveTarget, action);
         break;
       }
+      case 'tempest-barrier':
+      case 'gale-force':
+        this.queueMoveAnimation('air', this.state.airHexes[0], moveTarget, action);
+        break;
+      case 'wind-shear':
+        this.queueMoveAnimation('air', this.state.airHexes[0], targets[0], action);
+        this.queueMoveAnimation('air', this.state.airHexes[0], targets[1], action);
+        break;
     }
   }
 
@@ -491,10 +518,11 @@ export class HexInteraction {
 
   /** Play any pending animation. Returns a promise that resolves when done. */
   private async playPendingAnimation(): Promise<void> {
-    if (!this.pendingAnimation) return;
-    const { type, path } = this.pendingAnimation;
-    this.pendingAnimation = null;
-    await this.animateWithTabSafety(this.board.animateStandee(type, path));
+    const queued = this.pendingAnimations;
+    this.pendingAnimations = [];
+    for (const { type, path } of queued) {
+      await this.animateWithTabSafety(this.board.animateStandee(type, path));
+    }
   }
 
   private renderAll() {
@@ -569,6 +597,7 @@ export class HexInteraction {
       'mosey': 'Mosey', 'conjure': 'Conjure Lakes', 'surf': 'Ocean Surf', 'rematerialize': 'Re-Materialize',
       'smoke-dash': 'Smoke Dash', 'flame-dash': 'Flame Dash', 'firestorm': 'Firestorm', 'firewall': 'Firewall',
       'tides-embrace': "Tide's Embrace", 'ash-to-lush': 'Ash to Lush', 'bark-and-bough': 'Bark and Bough', 'aeternas-favor': "Aeterna's Favor",
+      'wind-shear': 'Wind Shear', 'tempest-barrier': 'Tempest Barrier', 'gale-force': 'Gale-force Wind', 'change-bearing': 'Change Bearing',
       'special': 'Special Ability',
     };
     return map[actionId] || actionId;
@@ -582,6 +611,12 @@ export class HexInteraction {
     // Aeterna SOT: check balance win BEFORE duplication
     if (this.state.currentPlayer === 'aeterna') {
       if (this.checkAeternaBalanceWin()) return;
+    }
+
+    // Air SOT: remove all but one meeple, then move the compass OR spread fire
+    if (this.state.currentPlayer === 'air') {
+      this.startAirSOT();
+      return;
     }
 
     this.savedState = this.state.clone();
@@ -601,6 +636,90 @@ export class HexInteraction {
     this.topBar.render(this.state);
 
     this.dialog.showSOT(this.state.currentPlayer, () => this.onSOTSkip());
+  }
+
+  // ==========================================
+  // AIR START OF TURN (2v2 variant)
+  // ==========================================
+
+  private startAirSOT() {
+    const hexes = this.state.airHexes;
+    if (hexes.length > 1) {
+      if (hexes[0] === hexes[1]) {
+        this.executor.removeAirMeeple(hexes[0]);
+      } else {
+        // Player picks which meeple stays
+        this.airSotKeepStep = true;
+        this.savedState = null;
+        this.validTargets = [...hexes];
+        this.state.phase = 'EXECUTING';
+        this.state.pendingAction = null;
+        this.state.stepInstruction = `Choose which ${NAMES.air} meeple stays on the board`;
+        this.board.render(this.state);
+        this.board.highlightValidTargets(this.validTargets, 'air');
+        this.topBar.render(this.state);
+        this.dialog.showInfo('Start of Turn', `Remove all but one ${NAMES.air} meeple. Click the one you want to keep.`);
+        return;
+      }
+    }
+    this.showAirSOTChoice();
+  }
+
+  private showAirSOTChoice() {
+    this.airSotKeepStep = false;
+    this.savedState = this.state.clone();
+    this.validTargets = [];
+    this.state.phase = 'START_OF_TURN';
+    this.state.pendingAction = null;
+    this.state.stepInstruction = '';
+    this.board.render(this.state);
+    this.board.clearHighlights();
+    this.playerPanel.render(this.state);
+    this.topBar.render(this.state);
+
+    const wind = WIND_DIRECTIONS[this.state.windDir];
+    const spreadTargets = this.executor.getAirSpreadTargets();
+    const choices: { text: string; callback: () => void; primary?: boolean }[] = [
+      { text: 'Move the Compass', primary: true, callback: () => this.showCompassChoice() },
+    ];
+    if (spreadTargets.length > 0) {
+      choices.push({ text: 'Spread Fire', primary: true, callback: () => this.startAirSpread(spreadTargets) });
+    }
+    choices.push({ text: 'Skip', primary: false, callback: () => this.onSOTSkip() });
+    this.dialog.showChoice(
+      'Start of Turn',
+      `The wind blows ${wind.arrow} <strong>${wind.name}</strong>. Move the compass <span class="or-text">or</span> spread 1 <img class="token-inline" src="assets/tokens/fire-token.png"> in the direction of the wind.`,
+      choices,
+    );
+  }
+
+  private showCompassChoice() {
+    const choices: { text: string; callback: () => void; primary?: boolean }[] = [];
+    WIND_DIRECTIONS.forEach((d, i) => {
+      if (i === this.state.windDir) return;
+      choices.push({
+        text: `${d.arrow} ${d.name}`,
+        primary: true,
+        callback: () => {
+          this.executor.setWindDirection(i);
+          this.finishSOT();
+        },
+      });
+    });
+    choices.push({ text: 'Back', primary: false, callback: () => this.showAirSOTChoice() });
+    this.dialog.showChoice('Move the Compass', 'Choose the new direction of the wind:', choices);
+  }
+
+  private startAirSpread(targets: HexId[]) {
+    const instruction = 'Choose a hex downwind of a Fire token to spread Fire to';
+    this.validTargets = targets;
+    this.state.phase = 'EXECUTING';
+    this.state.pendingAction = null;
+    this.state.stepInstruction = instruction;
+    this.board.render(this.state);
+    this.board.highlightValidTargets(targets, 'air');
+    this.topBar.render(this.state);
+    this.dialog.showInfo('Spread Fire', instruction, () => this.showAirSOTChoice());
   }
 
   private getSOTInstruction(): string {
@@ -652,6 +771,8 @@ export class HexInteraction {
     this.firestormExtendedGroupIds.clear();
     this.firestormMaxTokens = 0;
     this.waterHexBeforeMosey = null;
+    this.raiseMountainFrom = null;
+    this.conjureFrom = null;
 
     // Build action label for remote animation display
     const playerName = NAMES[this.state.currentPlayer];
@@ -669,6 +790,11 @@ export class HexInteraction {
 
     if (actionId === 'aeternas-favor') {
       this.handleAeternasFavor();
+      return;
+    }
+
+    if (actionId === 'change-bearing') {
+      this.startChangeBearing();
       return;
     }
 
@@ -796,15 +922,15 @@ export class HexInteraction {
         break;
       case 'move-2-ignore':
         this.state.specialDeck.useActiveCard();
-        this.executeSpecialMove(2, true);
+        this.startSpecialMove(card.id, `Move ${NAMES[this.state.currentPlayer]} up to 2 hexes (ignore terrain)`);
         break;
       case 'move-3-line':
         this.state.specialDeck.useActiveCard();
-        this.executeSpecialMoveLine(3);
+        this.startSpecialMove(card.id, `Move ${NAMES[this.state.currentPlayer]} up to 3 hexes in a straight line`);
         break;
       case 'teleport-shore':
         this.state.specialDeck.useActiveCard();
-        this.executeSpecialTeleportShore();
+        this.startSpecialMove(card.id, `Teleport ${NAMES[this.state.currentPlayer]} to any empty shore hex`);
         break;
       case 'use-any-ability':
         this.state.specialDeck.useActiveCard();
@@ -819,70 +945,21 @@ export class HexInteraction {
     }
   }
 
-  private executeSpecialMove(range: number, ignoreTerrain: boolean) {
-    const player = this.state.getPlayer(this.state.currentPlayer);
-    const targets: HexId[] = [];
-    const visited = new Set<HexId>([player.hexId]);
-    const queue: [HexId, number][] = [[player.hexId, 0]];
-
-    while (queue.length > 0) {
-      const [current, dist] = queue.shift()!;
-      if (dist >= range) continue;
-      for (const n of getNeighbors(current)) {
-        if (visited.has(n)) continue;
-        visited.add(n);
-        targets.push(n);
-        // Fog stops movement — can enter but can't continue through
-        const hasFog = this.state.hasToken(n, 'fog');
-        if (ignoreTerrain && !hasFog) {
-          queue.push([n, dist + 1]);
-        }
-      }
-    }
-
-    this.validTargets = targets;
+  /** Movement Special cards: legal landing hexes come from the game logic (Fog doesn't stop Water). */
+  private startSpecialMove(cardId: string, instruction: string) {
+    this.validTargets = this.executor.getSpecialMoveTargets(cardId);
     this.state.phase = 'EXECUTING';
     this.state.pendingAction = 'special';
-    this.state.stepInstruction = `Move ${NAMES[this.state.currentPlayer]} up to ${range} hexes (ignore terrain)`;
-    this.board.render(this.state);
-    this.board.highlightValidTargets(targets, this.state.currentPlayer);
-    this.topBar.render(this.state);
-  }
-
-  private executeSpecialMoveLine(range: number) {
-    const player = this.state.getPlayer(this.state.currentPlayer);
-    const targets: HexId[] = [];
-    const lines = getLineHexes(player.hexId, range);
-    for (const { hexes } of lines) {
-      for (const h of hexes) {
-        targets.push(h);
-        // Fog stops movement — can enter but can't continue past
-        if (this.state.hasToken(h, 'fog')) break;
-      }
-    }
-    this.validTargets = [...new Set(targets)];
-    this.state.phase = 'EXECUTING';
-    this.state.pendingAction = 'special';
-    this.state.stepInstruction = `Move ${NAMES[this.state.currentPlayer]} up to ${range} hexes in a straight line`;
+    this.state.stepInstruction = instruction;
     this.board.render(this.state);
     this.board.highlightValidTargets(this.validTargets, this.state.currentPlayer);
-    this.topBar.render(this.state);
-  }
-
-  private executeSpecialTeleportShore() {
-    const targets = ALL_HEX_IDS.filter((id) => isShore(id) && this.state.isHexEmpty(id));
-    this.validTargets = targets;
-    this.state.phase = 'EXECUTING';
-    this.state.pendingAction = 'special';
-    this.state.stepInstruction = `Teleport ${NAMES[this.state.currentPlayer]} to any empty shore hex`;
-    this.board.render(this.state);
-    this.board.highlightValidTargets(targets, this.state.currentPlayer);
     this.topBar.render(this.state);
   }
 
   private executeSpecialSwap() {
     const targets: HexId[] = [];
     for (const type of this.state.turnOrder) {
+      if (type === 'air') continue; // Air's meeples are not swappable standees
       targets.push(this.state.getPlayer(type).hexId);
     }
     this.validTargets = targets;
@@ -927,6 +1004,13 @@ export class HexInteraction {
     if (this.state.phase === 'EXECUTING' && !this.selectedAction) {
       // SOT execution
       const type = this.state.currentPlayer;
+
+      // Air SOT: picked the meeple to keep
+      if (type === 'air' && this.airSotKeepStep) {
+        this.executor.removeAirMeeple(hexId);
+        this.showAirSOTChoice();
+        return;
+      }
 
       // Aeterna SOT: 2-step (source, then destination)
       if (type === 'aeterna') {
@@ -1032,6 +1116,9 @@ export class HexInteraction {
       case 'bark-and-bough':
         this.handleBarkAndBoughStep(hexId);
         return;
+      case 'wind-shear':
+        this.handleWindShearStep(hexId);
+        return;
     }
 
     // Single-step actions
@@ -1077,66 +1164,60 @@ export class HexInteraction {
   }
 
   private handleRaiseMountainStep(hexId: HexId) {
-    if (this.currentStep === 0) {
-      this.actionTargets.push(hexId);
-      this.currentStep = 1;
+    const placing = this.raiseMountainPlaceFirst ? this.currentStep === 0 : this.currentStep === 1;
 
-      if (this.raiseMountainPlaceFirst) {
-        // Step 0 was place — apply mountain placement
-        this.state.addToken(hexId, 'mountain');
-        // Step 1: move
-        const instruction = `Move ${NAMES.earth} up to 1 hex`;
-        const targets = this.executor.getValidTargets('raise-mountain');
-        this.validTargets = targets;
+    if (placing) {
+      // All Mountains placed: first click picks one up, second click puts it down
+      if (this.executor.allMountainsPlaced() && this.raiseMountainFrom === null) {
+        this.raiseMountainFrom = hexId;
+        const dests = this.executor.getRaiseMountainMoveDests(hexId);
+        const instruction = 'Move the Mountain to an empty hex';
+        this.validTargets = dests;
         this.state.stepInstruction = instruction;
         this.board.render(this.state);
+        this.board.highlightValidTargets(dests, this.state.currentPlayer);
+        this.board.highlightSelected(hexId);
+        this.topBar.render(this.state);
+        this.dialog.showInfo('Raise Mountain', instruction, () => this.onUndo());
+        return;
+      }
+      if (this.raiseMountainFrom !== null) this.actionTargets.push(this.raiseMountainFrom);
+      this.actionTargets.push(hexId);
+      this.executor.raiseMountainPlace(hexId, this.raiseMountainFrom ?? undefined);
+      this.raiseMountainFrom = null;
+    } else {
+      // Move step
+      this.actionTargets.unshift(hexId);
+      const earth = this.state.getPlayer('earth');
+      if (hexId !== earth.hexId) this.queueMoveAnimation('earth', earth.hexId, hexId);
+      this.executor.raiseMountainMove(hexId);
+    }
+
+    if (this.currentStep === 0) {
+      this.currentStep = 1;
+      const nextIsPlace = !this.raiseMountainPlaceFirst;
+      const targets = nextIsPlace ? this.executor.getRaiseMountainPlaceTargets() : this.executor.getValidTargets('raise-mountain');
+      const instruction = nextIsPlace
+        ? (this.executor.allMountainsPlaced() ? 'All Mountains are out: choose a Mountain to move' : 'Place a Mountain on any empty hex')
+        : `Move ${NAMES.earth} up to 1 hex`;
+      this.validTargets = targets;
+      this.state.stepInstruction = instruction;
+      this.board.render(this.state);
+      this.playPendingAnimation().then(() => {
         this.board.highlightValidTargets(targets, this.state.currentPlayer);
         this.topBar.render(this.state);
         this.dialog.showInfo('Raise Mountain', instruction, () => this.onUndo());
-      } else {
-        // Step 0 was move — apply movement with animation
-        const earth = this.state.getPlayer('earth');
-        if (hexId !== earth.hexId) {
-          this.queueMoveAnimation('earth', earth.hexId, hexId);
-          this.executor.handleEarthConversion(hexId);
-          this.state.setElementalOnHex(hexId, 'earth');
-        }
-        // Step 1: place mountain
-        const instruction = 'Place a Mountain on any empty hex';
-        const targets = this.executor.getRaiseMountainPlaceTargets();
-        this.validTargets = targets;
-        this.state.stepInstruction = instruction;
-        this.board.render(this.state);
-        this.playPendingAnimation().then(() => {
-          this.board.highlightValidTargets(targets, this.state.currentPlayer);
-          this.topBar.render(this.state);
-          this.dialog.showInfo('Raise Mountain', instruction, () => this.onUndo());
-        });
-      }
-    } else {
-      this.actionTargets.push(hexId);
-
-      if (this.raiseMountainPlaceFirst) {
-        // Step 1 was move — apply movement with animation
-        const earth = this.state.getPlayer('earth');
-        if (hexId !== earth.hexId) {
-          this.queueMoveAnimation('earth', earth.hexId, hexId);
-          this.executor.handleEarthConversion(hexId);
-          this.state.setElementalOnHex(hexId, 'earth');
-        }
-      } else {
-        // Step 1 was place — apply mountain
-        this.state.addToken(hexId, 'mountain');
-      }
-
-      this.state.phase = 'CONFIRM';
-      this.board.render(this.state);
-      this.playPendingAnimation().then(() => {
-        this.board.highlightSelected(hexId);
-        this.topBar.render(this.state);
-        this.showConfirmDialog();
       });
+      return;
     }
+
+    this.state.phase = 'CONFIRM';
+    this.board.render(this.state);
+    this.playPendingAnimation().then(() => {
+      this.board.highlightSelected(hexId);
+      this.topBar.render(this.state);
+      this.showConfirmDialog();
+    });
   }
 
   private handleLandslideStep(hexId: HexId) {
@@ -1195,6 +1276,51 @@ export class HexInteraction {
   }
 
   private handleConjureStep(hexId: HexId) {
+    const water = this.state.getPlayer('water');
+    const moving = (water.supplies.lake ?? 0) <= 0;
+
+    if (moving) {
+      if (this.conjureFrom === null) {
+        // Picked up a Lake: show where it can go
+        this.conjureFrom = hexId;
+        const dests = this.executor.getConjureMoveDests(hexId);
+        const instruction = 'Move the Lake to an empty hex within 3 range';
+        this.validTargets = dests;
+        this.state.stepInstruction = instruction;
+        this.board.render(this.state);
+        this.board.highlightValidTargets(dests, this.state.currentPlayer);
+        this.board.highlightSelected(hexId);
+        this.topBar.render(this.state);
+        this.dialog.showInfo('Conjure Lakes', instruction, () => this.onUndo());
+        return;
+      }
+      // Put the Lake down (applied live, like Firestorm placements)
+      this.executor.moveLake(this.conjureFrom, hexId);
+      this.actionTargets.push(this.conjureFrom, hexId);
+      this.conjureFrom = null;
+      const sources = this.actionTargets.length >= 4 ? [] : this.executor.getValidTargets('conjure');
+      if (sources.length === 0) {
+        this.state.phase = 'CONFIRM';
+        this.board.render(this.state);
+        this.topBar.render(this.state);
+        this.showConfirmDialog();
+        return;
+      }
+      const instruction = 'Move 1 more Lake, or skip';
+      this.validTargets = sources;
+      this.state.stepInstruction = instruction;
+      this.board.render(this.state);
+      this.board.highlightValidTargets(sources, this.state.currentPlayer);
+      this.topBar.render(this.state);
+      this.dialog.showInfoWithSkip('Conjure Lakes', instruction, () => {
+        this.dialog.hide();
+        this.state.phase = 'CONFIRM';
+        this.topBar.render(this.state);
+        this.showConfirmDialog();
+      }, () => this.onUndo());
+      return;
+    }
+
     this.actionTargets.push(hexId);
     this.board.highlightSelected(hexId);
 
@@ -1462,6 +1588,81 @@ export class HexInteraction {
   }
 
   // ==========================================
+  // AIR ACTION HANDLERS (2v2 variant)
+  // ==========================================
+
+  /** Wind Shear: pick a destination for each of the two meeples */
+  private handleWindShearStep(hexId: HexId) {
+    this.actionTargets.push(hexId);
+    if (this.actionTargets.length === 1) {
+      this.currentStep = 1;
+      const instruction = `Move the second ${NAMES.air} meeple up to 3 hexes`;
+      this.state.stepInstruction = instruction;
+      this.board.render(this.state);
+      this.board.highlightValidTargets(this.validTargets, 'air');
+      this.board.highlightSelected(hexId);
+      this.topBar.render(this.state);
+      this.dialog.showInfo('Wind Shear', instruction, () => this.onUndo());
+    } else {
+      this.state.phase = 'CONFIRM';
+      for (const t of this.actionTargets) this.board.highlightSelected(t);
+      this.topBar.render(this.state);
+      this.showConfirmDialog();
+    }
+  }
+
+  /** Change Bearing: every Fog may move up to 2 hexes in the direction of the wind */
+  private startChangeBearing() {
+    if (this.executor.getFogTokenHexes().length === 0) {
+      this.selectedAction = null;
+      this.state.phase = 'CHOOSE_ACTION';
+      this.renderAll();
+      return;
+    }
+    const wind = WIND_DIRECTIONS[this.state.windDir];
+    this.state.pendingAction = 'change-bearing';
+    this.fogTargetFn = (fogHex) => this.executor.getFogWindTargets(fogHex);
+    this.fogCancelable = true;
+    this.startFogMovePhase(2, () => {
+      this.fogTargetFn = null;
+      this.fogCancelable = false;
+      this.state.addLog(`Change Bearing — the wind blew the Fog ${wind.name}`);
+      this.turnMgr.setActionMarker('change-bearing');
+      this.finishTurn();
+    });
+  }
+
+  /** A player who ended their move on an Air meeple may be pushed 1 hex in the direction of the wind */
+  private offerWindRide(rideTo: HexId) {
+    const type = this.state.currentPlayer;
+    const wind = WIND_DIRECTIONS[this.state.windDir];
+    this.board.render(this.state);
+    this.board.highlightValidTargets([rideTo], type);
+    this.validTargets = [];
+    this.dialog.showChoice(
+      'Ride the Wind?',
+      `${NAMES[type]} moved onto ${NAMES.air}. Let the wind push ${NAMES[type]} 1 hex ${wind.arrow} ${wind.name} to hex ${rideTo}?`,
+      [
+        {
+          text: 'Ride the Wind',
+          callback: () => {
+            const from = this.state.getPlayer(type).hexId;
+            this.queueMoveAnimation(type, from, rideTo);
+            this.executor.pushElemental(type);
+            this.executor.lastAirPush = null;
+            this.state.addLog(`Rode the wind from hex ${from} to hex ${rideTo}.`);
+            if (this.checkWin()) return;
+            this.board.render(this.state);
+            this.board.clearHighlights();
+            this.playPendingAnimation().then(() => this.finishTurn(), () => this.finishTurn());
+          },
+        },
+        { text: 'Stay', primary: false, callback: () => this.finishTurn() },
+      ],
+    );
+  }
+
+  // ==========================================
   // FOG MOVEMENT SUB-PHASE
   // ==========================================
 
@@ -1493,10 +1694,12 @@ export class HexInteraction {
 
     this.fogMoveIndex++;
     const fogHex = this.pendingFogMoves[0];
-    const targets = this.executor.getFogMoveTargets(fogHex, this.fogMoveRange);
+    const targets = this.fogTargetFn ? this.fogTargetFn(fogHex) : this.executor.getFogMoveTargets(fogHex, this.fogMoveRange);
     this.validTargets = targets;
 
-    if (this.fogMoveTotal === 1) {
+    if (this.fogTargetFn) {
+      this.state.stepInstruction = `Blow the Fog up to ${this.fogMoveRange} hexes downwind (click its hex to leave it)`;
+    } else if (this.fogMoveTotal === 1) {
       this.state.stepInstruction = `Move your Fog (click its hex to skip)`;
     } else {
       const ordinal = this.fogMoveIndex === 1 ? 'first' : 'second';
@@ -1509,9 +1712,11 @@ export class HexInteraction {
     this.topBar.render(this.state);
 
     // Non-blocking fog info with Skip option
-    const fogLabel = this.fogMoveTotal === 1
-      ? 'Move your Fog'
-      : `Move Fog ${this.fogMoveIndex} of ${this.fogMoveTotal}`;
+    const fogLabel = this.fogTargetFn
+      ? `Blow Fog ${this.fogMoveIndex} of ${this.fogMoveTotal} downwind`
+      : this.fogMoveTotal === 1
+        ? 'Move your Fog'
+        : `Move Fog ${this.fogMoveIndex} of ${this.fogMoveTotal}`;
     this.dialog.showInfoWithSkip('Fog Movement', fogLabel, () => {
       // Skip all remaining fog moves
       this.pendingFogMoves = [];
@@ -1522,7 +1727,7 @@ export class HexInteraction {
       this.fogMoveIndex = 0;
       this.fogMoveTotal = 0;
       if (cb) cb();
-    });
+    }, this.fogCancelable ? () => this.onUndo() : undefined);
   }
 
   private handleFogMoveClick(hexId: HexId) {
@@ -1769,10 +1974,8 @@ export class HexInteraction {
         const cardId = this.activeSpecialCardId;
         const isMovement = cardId === 'move-2-ignore' || cardId === 'move-3-line';
 
-        // Apply movement landing effects
-        if (currentPlayer === 'earth') {
-          this.executor.handleEarthConversion(targetHex);
-        }
+        // Apply movement landing effects (Earth on Lake, Water on Fire, Fire on Forest)
+        this.executor.applyLandingEffects(currentPlayer, targetHex);
         // Fire landing on lake → forced move
         if (currentPlayer === 'fire' && this.state.hasToken(targetHex, 'lake')) {
           this.executor.handleLakeOnFire();
@@ -1814,9 +2017,19 @@ export class HexInteraction {
         return;
       }
 
-      // Raise Mountain with place-first: swap targets so executor gets [moveHex, placeHex]
-      if (this.selectedAction === 'raise-mountain' && this.raiseMountainPlaceFirst) {
-        this.actionTargets = [this.actionTargets[1], this.actionTargets[0]];
+      // Raise Mountain, and Conjure Lakes moving Lakes, were applied step by step: just log them
+      const conjureMoved = this.selectedAction === 'conjure' && (this.state.getPlayer('water').supplies.lake ?? 0) <= 0
+        && this.actionTargets.length >= 2 && this.state.hasToken(this.actionTargets[1], 'lake');
+      if (this.selectedAction === 'raise-mountain' || conjureMoved) {
+        const label = this.selectedAction === 'raise-mountain'
+          ? `Raise Mountain — ${this.actionTargets.length === 3 ? `moved a Mountain from hex ${this.actionTargets[1]} to hex ${this.actionTargets[2]}` : `placed Mountain on hex ${this.actionTargets[1]}`}`
+          : `Conjure Lakes — moved ${this.actionTargets.length / 2} Lake${this.actionTargets.length > 2 ? 's' : ''}`;
+        this.state.addLog(label);
+        this.turnMgr.setActionMarker(this.selectedAction);
+        if (this.checkWin()) return;
+        this.board.render(this.state);
+        this.finishTurn();
+        return;
       }
 
       // Save water hex before mosey execution for fog check
@@ -1830,6 +2043,12 @@ export class HexInteraction {
 
       // Execute the action
       const result = this.executor.executeAction(this.selectedAction, this.actionTargets);
+      // Wind Shear may have blown an elemental downwind
+      const push = this.executor.lastAirPush;
+      if (push) {
+        this.queueMoveAnimation(push.type, push.from, push.to);
+        this.executor.lastAirPush = null;
+      }
       this.state.addLog(result);
       this.turnMgr.setActionMarker(this.selectedAction);
 
@@ -1870,19 +2089,11 @@ export class HexInteraction {
 
       const fogHexes = this.executor.getFogTokenHexes();
       if (fogHexes.length > 0) {
-        this.startFogMovePhase(1, () => {
-          this.turnMgr.endTurn();
-          this.executor = new ActionExecutor(this.state);
-          this.syncState();
-          this.showTurnBanner(() => this.renderAll());
-        });
+        this.startFogMovePhase(1, () => this.finishTurn());
         return;
       }
 
-      this.turnMgr.endTurn();
-      this.executor = new ActionExecutor(this.state);
-      this.syncState();
-      this.showTurnBanner(() => this.renderAll());
+      this.finishTurn();
       return;
     }
 
@@ -1891,6 +2102,20 @@ export class HexInteraction {
   }
 
   private finishTurn() {
+    // 2v2: a player who ended their move on an Air meeple may ride the wind
+    if (!this.windRideOffered) {
+      const rideTo = this.executor.getWindRideTarget();
+      if (rideTo !== null) {
+        this.windRideOffered = true;
+        this.offerWindRide(rideTo);
+        return;
+      }
+    }
+    this.windRideOffered = false;
+    this.airSotKeepStep = false;
+    this.fogTargetFn = null;
+    this.fogCancelable = false;
+
     this.selectedAction = null;
     this.actionTargets = [];
     this.currentStep = 0;
@@ -1903,6 +2128,8 @@ export class HexInteraction {
     this.firestormMaxTokens = 0;
     this.activeSpecialCardId = null;
     this.waterHexBeforeMosey = null;
+    this.raiseMountainFrom = null;
+    this.conjureFrom = null;
     this.turnMgr.endTurn();
     this.executor = new ActionExecutor(this.state);
     this.syncState();
@@ -1952,12 +2179,19 @@ export class HexInteraction {
     this.firestormMaxTokens = 0;
     this.activeSpecialCardId = null;
     this.waterHexBeforeMosey = null;
+    this.raiseMountainFrom = null;
+    this.conjureFrom = null;
     this.pendingFogMoves = [];
     this.fogMoveRange = 0;
     this.fogMoveIndex = 0;
     this.fogMoveTotal = 0;
     this.postFogCallback = null;
     this.postForcedMoveCallback = null;
+    this.airSotKeepStep = false;
+    this.fogTargetFn = null;
+    this.fogCancelable = false;
+    this.windRideOffered = false;
+    this.pendingAnimations = [];
 
     if (wasSOT) {
       // Cancel during SOT = skip SOT
@@ -2010,6 +2244,12 @@ export class HexInteraction {
         return 'Place or move a forest token';
       case 'aeternas-favor':
         return 'Choose an elemental to free from cooldown';
+      case 'wind-shear':
+        return `A second ${name} meeple joins your hex. Move the first meeple up to 3 hexes`;
+      case 'tempest-barrier':
+        return `Move ${name} up to 1 hex (click its hex to stay)`;
+      case 'gale-force':
+        return `Move a ${name} meeple up to 4 hexes in the direction of the wind`;
       default:
         return 'Click a highlighted hex on the map';
     }
@@ -2038,6 +2278,7 @@ export class HexInteraction {
   private checkWin(): boolean {
     const winner = checkWinConditions(this.state);
     if (winner) {
+      this.pendingAnimations = [];
       this.removeActionLabelOverlay();
       this.state.winner = winner;
       this.syncState();
@@ -2065,7 +2306,7 @@ export class HexInteraction {
       return;
     }
     // Local: reset immediately
-    this.resetGameState(new GameState(this.state.playerCount));
+    this.resetGameState(new GameState(this.state.playerCount, this.state.mode));
   }
 
   /** Host creates new state and broadcasts rematch-start to all peers */
@@ -2077,7 +2318,7 @@ export class HexInteraction {
     for (const p of lobby.players) {
       if (p.elemental) assignments[p.id] = p.elemental;
     }
-    const newState = new GameState(this.state.playerCount);
+    const newState = new GameState(this.state.playerCount, this.state.mode);
     newState.localPlayer = this.state.localPlayer;
     this.network.resetForNewGame();
     this.network.startRematch(newState, assignments);
@@ -2102,6 +2343,11 @@ export class HexInteraction {
     this.savedState = null;
     this.validTargets = [];
     this.turnAnimations = [];
+    this.pendingAnimations = [];
+    this.airSotKeepStep = false;
+    this.fogTargetFn = null;
+    this.fogCancelable = false;
+    this.windRideOffered = false;
     this.rematchVotes.clear();
     this.dialog.hide();
     this.showTurnBanner(() => this.renderAll());

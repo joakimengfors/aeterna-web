@@ -2,7 +2,7 @@
 // Main Menu
 // ========================================
 
-import type { ElementalType } from '../game/types';
+import type { ElementalType, GameMode } from '../game/types';
 import type { LobbyState } from '../network/types';
 
 const ELEMENTAL_NAMES: Record<ElementalType, string> = {
@@ -10,6 +10,7 @@ const ELEMENTAL_NAMES: Record<ElementalType, string> = {
   water: 'Nitsuji',
   fire: 'Krakatoa',
   aeterna: 'Aeterna',
+  air: 'Aethora',
 };
 
 const ELEMENTAL_COLORS: Record<ElementalType, string> = {
@@ -17,13 +18,14 @@ const ELEMENTAL_COLORS: Record<ElementalType, string> = {
   water: '#42a5f5',
   fire: '#ff9800',
   aeterna: '#c9a84c',
+  air: '#5eead4',
 };
 
 export type MenuScreen = 'main' | 'mode-select' | 'host-lobby' | 'join' | 'join-lobby';
 
 export interface MainMenuCallbacks {
-  onLocalPlay: (playerCount: number) => void;
-  onHostGame: (playerCount: number) => void;
+  onLocalPlay: (playerCount: number, mode: GameMode) => void;
+  onHostGame: (playerCount: number, mode: GameMode) => void;
   onJoinGame: (code: string) => void;
   onPickElemental: (elemental: ElementalType | null) => void;
   onStartGame: () => void;
@@ -39,6 +41,7 @@ export class MainMenu {
   private error: string = '';
   private pendingAction: 'local' | 'host' | null = null;
   private selectedPlayerCount = 3;
+  private selectedMode: GameMode = 'standard';
 
   constructor(container: HTMLElement, callbacks: MainMenuCallbacks) {
     this.container = container;
@@ -137,20 +140,23 @@ export class MainMenu {
           <div class="menu-buttons">
             <button class="menu-btn menu-btn-primary" id="mode-3p">3 Players</button>
             <button class="menu-btn" id="mode-4p">4 Players</button>
+            <button class="menu-btn" id="mode-2v2">2 vs 2 Teams</button>
             <button class="menu-btn menu-btn-secondary" id="mode-back">Back</button>
           </div>
         </div>
       </div>
     `;
 
-    const startWithCount = (count: number) => {
+    const startWithCount = (count: number, mode: GameMode = 'standard') => {
       this.selectedPlayerCount = count;
+      this.selectedMode = mode;
       if (this.pendingAction === 'local') {
-        this.callbacks.onLocalPlay(count);
+        this.callbacks.onLocalPlay(count, mode);
       } else {
-        this.callbacks.onHostGame(count);
+        this.callbacks.onHostGame(count, mode);
       }
     };
+    this.container.querySelector('#mode-2v2')!.addEventListener('click', () => startWithCount(4, 'teams'));
     this.container.querySelector('#mode-3p')!.addEventListener('click', () => startWithCount(3));
     this.container.querySelector('#mode-4p')!.addEventListener('click', () => startWithCount(4));
     this.container.querySelector('#mode-back')!.addEventListener('click', () => {
@@ -169,7 +175,10 @@ export class MainMenu {
 
     const requiredPlayers = this.selectedPlayerCount;
     const allPicked = lobby ? lobby.players.every(p => p.elemental !== null) : false;
-    const canStart = playerCount === requiredPlayers && allPicked;
+    // The fourth seat decides the variant: Air = 2v2, Aeterna = free-for-all
+    const fourthOk = requiredPlayers !== 4
+      || (this.selectedMode === 'teams' ? pickedElementals.has('air') : pickedElementals.has('aeterna'));
+    const canStart = playerCount === requiredPlayers && allPicked && fourthOk;
 
     this.container.innerHTML = `
       <div class="menu-bg">
@@ -269,7 +278,7 @@ export class MainMenu {
     const localPlayer = lobby?.players.find(p => p.id === this.localPlayerId);
     const pickedElementals = new Set(lobby?.players.filter(p => p.elemental).map(p => p.elemental!) || []);
     // Derive required player count: 4 if aeterna is picked or 4+ players present, else 3
-    const requiredPlayers = (pickedElementals.has('aeterna') || playerCount >= 4) ? 4 : 3;
+    const requiredPlayers = (pickedElementals.has('aeterna') || pickedElementals.has('air') || playerCount >= 4) ? 4 : 3;
 
     this.container.innerHTML = `
       <div class="menu-bg">
@@ -308,10 +317,18 @@ export class MainMenu {
 
   private renderElementalPicker(current: ElementalType | null, taken: Set<ElementalType>): string {
     // Show aeterna option if host selected 4-player, or if someone in lobby already picked aeterna
-    const show4p = this.selectedPlayerCount === 4 || taken.has('aeterna');
-    const elementals: ElementalType[] = show4p
-      ? ['earth', 'water', 'fire', 'aeterna']
-      : ['earth', 'water', 'fire'];
+    // Fourth seat: Air in the 2v2 variant, Aeterna in 4-player free-for-all.
+    // Guests don't know the host's mode, so they infer it from what has been picked.
+    const elementals: ElementalType[] = ['earth', 'water', 'fire'];
+    const isHostView = this.screen === 'host-lobby';
+    if (isHostView) {
+      if (this.selectedPlayerCount === 4) elementals.push(this.selectedMode === 'teams' ? 'air' : 'aeterna');
+    } else {
+      const fourSeats = (this.lobby?.players.length ?? 0) >= 4;
+      const undecided = fourSeats && !taken.has('aeterna') && !taken.has('air');
+      if (taken.has('aeterna') || undecided) elementals.push('aeterna');
+      if (taken.has('air') || undecided) elementals.push('air');
+    }
     return `
       <div class="elemental-picker">
         <div class="elemental-picker-label">Choose Your Elemental</div>

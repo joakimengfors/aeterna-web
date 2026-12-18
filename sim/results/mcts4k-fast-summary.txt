@@ -1,0 +1,16 @@
+
+=== ffa3 — 600 games, bot: mcts (4000 iterations/decision), seats: all ===
+  water           327  54.5% ±4.0
+  fire            244  40.7% ±3.9
+  earth            29  4.8% ±1.7
+  how:
+    water: captured Fire                 327
+    fire: all Fire placed                124
+    fire: captured Earth                 116
+    earth: captured Water                14
+    earth: 3 Forests                     12
+    fire: Earth trapped                  4
+    earth: Stone Minion captured Water   3
+  rounds: median 5, mean 5.5, min 3, max 12
+
+Saved sim/results/2026-11-20T07-32-38-335Z-mcts-4000-all.json  (187s)

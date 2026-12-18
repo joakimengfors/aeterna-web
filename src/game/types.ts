@@ -2,7 +2,21 @@
 // Aeterna: Clash of Elements - Type System
 // ========================================
 
-export type ElementalType = 'earth' | 'water' | 'fire' | 'aeterna';
+export type ElementalType = 'earth' | 'water' | 'fire' | 'aeterna' | 'air';
+
+/** 'standard' = free-for-all (3p, or 4p with Aeterna). 'teams' = 2v2: Water + Earth vs Fire + Air. */
+export type GameMode = 'standard' | 'teams';
+
+export type TeamId = 'tide' | 'ember';
+
+/** Team of an elemental in the 2v2 variant. */
+export function getTeam(type: ElementalType): TeamId | null {
+  switch (type) {
+    case 'earth': case 'water': return 'tide';
+    case 'fire': case 'air': return 'ember';
+    default: return null;
+  }
+}
 
 export type TokenType = 'mountain' | 'forest' | 'fire' | 'lake' | 'fog' | 'ocean';
 
@@ -20,7 +34,10 @@ export type FireAction = 'smoke-dash' | 'flame-dash' | 'firestorm' | 'firewall' 
 // Aeterna actions (no Special Ability)
 export type AeternaAction = 'tides-embrace' | 'ash-to-lush' | 'bark-and-bough' | 'aeternas-favor';
 
-export type ActionId = EarthAction | WaterAction | FireAction | AeternaAction;
+// Air actions (2v2 variant)
+export type AirAction = 'wind-shear' | 'tempest-barrier' | 'gale-force' | 'change-bearing' | 'special';
+
+export type ActionId = EarthAction | WaterAction | FireAction | AeternaAction | AirAction;
 
 export interface ActionDef {
   id: ActionId;
@@ -61,12 +78,21 @@ export const AETERNA_ACTIONS: ActionDef[] = [
   { id: 'aeternas-favor', name: "Aeterna's Favor", description: "Remove the action marker from one Elemental's ability.", elementalType: 'aeterna' },
 ];
 
+export const AIR_ACTIONS: ActionDef[] = [
+  { id: 'wind-shear', name: 'Wind Shear', moveDesc: '3 hexes each', description: 'Add your second Aethora meeple to your hex, then move each meeple up to 3 hexes.', elementalType: 'air' },
+  { id: 'tempest-barrier', name: 'Tempest Barrier', moveDesc: '1 hex', description: 'Move up to 1 hex. Water and Earth cannot enter your hex until your next turn.', elementalType: 'air' },
+  { id: 'gale-force', name: 'Gale-force Wind', moveDesc: '4 hexes (wind)', description: 'Add your second Aethora meeple to your hex, then move one meeple up to 4 hexes in the direction of the wind.', elementalType: 'air' },
+  { id: 'change-bearing', name: 'Change Bearing', description: 'Move every Fog up to 2 hexes in the direction of the wind.', elementalType: 'air' },
+  { id: 'special', name: 'Special', description: 'Use the active Special Ability card.', elementalType: 'air' },
+];
+
 export function getActionsForElemental(type: ElementalType): ActionDef[] {
   switch (type) {
     case 'earth': return EARTH_ACTIONS;
     case 'water': return WATER_ACTIONS;
     case 'fire': return FIRE_ACTIONS;
     case 'aeterna': return AETERNA_ACTIONS;
+    case 'air': return AIR_ACTIONS;
   }
 }
 
