@@ -1,0 +1,100 @@
+earth start
+earth restriction
+earth special
+earth wincon
+earth skills
+earth flavour
+earth badge
+earth base
+water start
+water restriction
+water special
+water wincon
+water skills
+water flavour
+water badge
+water base
+fire start
+fire restriction
+fire special
+fire wincon
+fire skills
+fire flavour
+fire badge
+fire base
+wind start
+wind restriction
+wind special
+wind wincon
+wind skills
+wind flavour
+wind badge
+wind base
+earth 'Smoke Dash' (1075, 666, 1272, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+earth 'Flame Dash' (1428, 666, 1610, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+earth 'Firestorm' (1790, 665, 1939, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+earth 'Firewall' (2148, 665, 2267, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+water 'Smoke Dash' (1075, 666, 1272, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+water 'Flame Dash' (1428, 666, 1610, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+water 'Firestorm' (1790, 665, 1939, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+water 'Firewall' (2148, 665, 2267, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+fire 'Smoke Dash' (1075, 666, 1272, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+fire 'Flame Dash' (1428, 666, 1610, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+fire 'Firestorm' (1790, 665, 1939, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+fire 'Firewall' (2148, 665, 2267, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+wind 'Wind Shear' (1083, 665, 1266, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+wind 'Tempest Barrier' (1392, 665, 1645, 695) 'Montserrat-Bold' 30.04 [228, 228, 228]
+wind 'Gale-force Wind' (1737, 665, 1990, 689) 'Montserrat-Bold' 30.04 [228, 228, 228]
+wind 'Change Bearing' (2082, 665, 2333, 695) 'Montserrat-Bold' 30.04 [228, 228, 228]
+icon (60, 61)
+icon (39, 40)
+icon (68, 52)
+restriction bands [(np.int64(1519), np.int64(1542)), (np.int64(1564), np.int64(1589))] ink left (1088, 1519, 1532, 1590)
+typo line bands [(np.int64(785), np.int64(809)), (np.int64(832), np.int64(862))]
+done
+icon minion (52, 40)
+icon minion_big (60, 46)
+icon mountain (43, 34)
+icon water (51, 52)
+icon fire (38, 38)
+icon forest (39, 40)
+icon fire_el (26, 54)
+animate line width 227
+animate line width 176
+animate line width 220
+animate line width 192
+win line width 341
+win line width 277
+win line width 329
+water win line width 432
+water win line width 329
+done
+ability text size 33 height 135
+ability text size 33 height 135
+ability text size 27 height 222
+special text size 32 height 324
+done
+fire wincon or at (np.int64(1308), np.int64(1338))
+fire restriction or at (np.int64(1497), np.int64(1528))
+air start OR at (np.int64(1994), np.int64(2043))
+firewall icon added
+base
+skills
+wincon
+special
+earth    box 229px = 19.4 mm; start -50, skills -35, wincon -76, restriction -65
+water    box 229px = 19.4 mm; start -50, skills -35, wincon -76, restriction -65
+fire     box 229px = 19.4 mm; start -50, skills -35, wincon -76, restriction -65
+earth4p  box 248px = 21.0 mm; start -98, skills -49, wincon -36, restriction -62  (own layout)
+water4p  box 248px = 21.0 mm; start -91, skills -54, wincon -50, restriction -50  (own layout)
+fire4p   box 229px = 19.4 mm; start -50, skills -35, wincon -76, restriction -65
+wind     box 229px = 19.4 mm; start -50, skills -35, wincon -76, restriction -65
+aeterna  box 248px = 21.0 mm; start -78, skills -34, wincon -66, restriction -67  (own layout)
+earth tips font 33 fits
+water tips font 27 fits
+fire tips font 33 fits
+earth4p tips font 33 fits
+water4p tips font 27 fits
+fire4p tips font 33 fits
+wind tips font 33 fits
+aeterna tips font 33 fits

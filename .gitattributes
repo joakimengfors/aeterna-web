@@ -1,0 +1,2 @@
+physical[[:space:]]prototype/*.psd filter=lfs diff=lfs merge=lfs -text
+physical[[:space:]]prototype/special[[:space:]]cards/*.psd filter=lfs diff=lfs merge=lfs -text

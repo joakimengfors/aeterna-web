@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aeterna – To Do for the artist</title>
+<style>
+  :root { --bg: #1d1b1f; --panel: #2a272c; --line: #3d3a40; --text: #e9e6ea; --muted: #a8a3ab;
+          --gold: #e6d38d; --earth: #8bcf29; --water: #3fd9ff; --fire: #ff7200; --air: #3bffe1; --aet: #d8bf4c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Montserrat", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 1.9em; margin: 0 0 4px; color: var(--gold); }
+  h2 { font-size: 1.25em; margin: 0; }
+  h3 { font-size: 1em; margin: 18px 0 6px; color: var(--gold); }
+  p, li { color: var(--text); }
+  .meta { color: var(--muted); margin: 0 0 28px; }
+  .task { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin: 18px 0; }
+  .task header { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .num { color: var(--gold); font-weight: 800; }
+  .tag { font-size: .75em; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.new { color: #241c05; background: var(--gold); border-color: var(--gold); }
+  ul { padding-left: 22px; margin: 6px 0; }
+  .spec { font-size: .92em; color: var(--muted); }
+  .spec b { color: var(--text); font-weight: 600; }
+  .q { border-left: 3px solid var(--gold); padding: 6px 12px; margin: 10px 0; background: #2f2b24; border-radius: 0 8px 8px 0; }
+  .imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+  .imgs.cards { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border-radius: 6px; border: 1px solid var(--line); }
+  figcaption { font-size: .8em; color: var(--muted); margin-top: 3px; }
+  .earth { color: var(--earth); } .water { color: var(--water); } .fire { color: var(--fire); } .air { color: var(--air); } .aet { color: var(--aet); }
+  table { border-collapse: collapse; width: 100%; font-size: .92em; margin: 8px 0; }
+  td, th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .note { color: var(--muted); font-size: .88em; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Aeterna: Clash of Elements – To Do for the artist</h1>
+<p class="meta">Draft, still being edited before hand-off. Images below are the current prototype files in this folder.<br>
+All print files: <b>300 dpi</b>, RGB. Player boards <b>205 × 120 mm</b> (2421 × 1417 px). Special cards <b>63 × 88 mm</b> (744 × 1039 px). No bleed needed yet.</p>
+
+<!-- ============================================================ -->
+<section class="task">
+  <header><span class="num">1</span><h2>New character art for the 2 vs 2 sides of the player boards</h2><span class="tag new">new art</span></header>
+  <p>Each player board is double-sided: one side for the 3-player game, one for the 4-player game. In 2 vs 2, <span class="earth">Earth</span> + <span class="water">Water</span> play against <span class="fire">Fire</span> + <span class="air">Air</span>, so the 4-player sides should show the two teammates together:</p>
+  <table>
+    <tr><th>Board (4-player side)</th><th>In front</th><th>In the background</th></tr>
+    <tr><td class="earth">Kaijom (Earth)</td><td class="earth">Earth Elemental</td><td class="water">Water Elemental</td></tr>
+    <tr><td class="water">Nitsuji (Water)</td><td class="water">Water Elemental</td><td class="earth">Earth Elemental</td></tr>
+    <tr><td class="fire">Krakatoa (Fire)</td><td class="fire">Fire Elemental</td><td class="air">Air Elemental</td></tr>
+    <tr><td class="air">Aethora (Air)</td><td class="air">Air Elemental</td><td class="fire">Fire Elemental</td></tr>
+  </table>
+  <p class="spec"><b>Art area:</b> the left part of the board, full height (120 mm). Visible up to the rock divider (about 85 mm from the left edge); paint on to about 106 mm, behind the rocks.
+  The name + flavour-text box covers the bottom-left (about 85 × 41 mm), so keep faces out of that corner.
+  The Air board's other side is <span class="aet">Aeterna</span> (the island); that side keeps the island art.</p>
+  <div class="imgs">
+    <figure><img src="boards/4p_earth.png" alt=""><figcaption>Kaijom, 4-player side (current art)</figcaption></figure>
+    <figure><img src="boards/4p_water.png" alt=""><figcaption>Nitsuji, 4-player side</figcaption></figure>
+    <figure><img src="boards/4p_fire.png" alt=""><figcaption>Krakatoa, 4-player side</figcaption></figure>
+    <figure><img src="boards/4p_air.png" alt=""><figcaption>Aethora (Air)</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="task">
+  <header><span class="num">2</span><h2>Polish the token-tracker markers on the player boards</h2><span class="tag">polish</span></header>
+  <p>The small triangles along the board edges show where each supply token sits (on the table, right against the board edge). One triangle per token, so the empty ones show how many are on the main board. They are a quick placeholder: please design the final markers.</p>
+  <ul>
+    <li><span class="fire">Fire</span>, 3-player: 10 (6 along the top, 4 along the bottom). When only the bottom row is left, Fire has its +1 movement bonus. The last one has a golden glow (placing it wins).</li>
+    <li><span class="fire">Fire</span>, 4-player: 12 (2 extra on the left edge near the top-left corner).</li>
+    <li><span class="earth">Earth</span>: 3 Forests + 3 Mountains along the top. The 3rd Forest has a golden glow (3 Forests in play wins).</li>
+    <li><span class="water">Water</span>: 4 Lakes along the top. The last one also carries the second Fog (white centre).</li>
+  </ul>
+  <p class="spec"><b>Constraints:</b> tokens are about 30 mm, spaced 33 mm apart. On the rules side of the board there is only a 3.7 mm margin above and below the rule boxes, so the markers are now just 6 × 3 mm. The golden “winning” glow and the bonus-row idea should stay readable.</p>
+  <div class="imgs">
+    <figure><img src="boards/3p_fire.png" alt=""><figcaption>Fire: top and bottom rows, gold = last token</figcaption></figure>
+    <figure><img src="boards/4p_fire.png" alt=""><figcaption>Fire, 4-player: 2 extra on the left</figcaption></figure>
+    <figure><img src="boards/3p_earth.png" alt=""><figcaption>Earth: Forests and Mountains</figcaption></figure>
+    <figure><img src="boards/3p_water.png" alt=""><figcaption>Water: Lakes, last one with the Fog</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="task">
+  <header><span class="num">3</span><h2>Finalise the Special Ability cards</h2><span class="tag">finish</span></header>
+  <p>Six cards plus the back, poker size 63 × 88 mm. In our prototype version the art goes to the edge of the card (no border, no gold frame or corners), with one small dark panel behind the text, the same size and position on every card, so it covers as little of the art as possible. Movement is shown with the footprints icon (“[move] 2 / ignore terrain”) instead of the word “Move”.
+  <b>Move 3 in a Line</b> and <b>Use Start of Turn</b> are new (lightning and island-with-sun illustrations). Please finalise all six: art crops (keep the main subject centred, e.g. the top of the rainbow), text panel, footprints icon.</p>
+  <div class="imgs cards">
+    <figure><img src="special%20cards/out/special_back.png" alt=""><figcaption>Back</figcaption></figure>
+    <figure><img src="special%20cards/out/special_move-2-ignore-terrain.png" alt=""><figcaption>Move 2, ignore terrain</figcaption></figure>
+    <figure><img src="special%20cards/out/special_move-3-in-a-line.png" alt=""><figcaption>Move 3 in a line (new)</figcaption></figure>
+    <figure><img src="special%20cards/out/special_teleport-to-shore.png" alt=""><figcaption>Teleport to shore</figcaption></figure>
+    <figure><img src="special%20cards/out/special_swap-places.png" alt=""><figcaption>Swap places</figcaption></figure>
+    <figure><img src="special%20cards/out/special_use-any-ability.png" alt=""><figcaption>Use any ability</figcaption></figure>
+    <figure><img src="special%20cards/out/special_use-start-of-turn.png" alt=""><figcaption>Use start of turn (new)</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="task">
+  <header><span class="num">4</span><h2>Turn-order indicator on the main board (double-sided map)</h2><span class="tag new">new</span></header>
+  <p>The main board (400 × 400 mm) becomes double-sided, each side with a turn-order circle so players can see who goes next:</p>
+  <ul>
+    <li><b>3-player side:</b> <span class="water">Water</span> → <span class="fire">Fire</span> → <span class="earth">Earth</span> in a circle.</li>
+    <li><b>4-player side</b> (the order used in playtesting): <span class="fire">Fire</span> → <span class="earth">Earth</span> → <span class="air">Air</span> → <span class="water">Water</span> → back to <span class="fire">Fire</span>, clockwise, with arrows between them. The teams take turns alternately. The <span class="air">Air</span> spot is also where <span class="aet">Aeterna</span> (the island) goes when playing with Aeterna, so it should work for both.</li>
+  </ul>
+  <p><b>Idea:</b> use the new Elemental <b>face icons</b> (task 6) in the turn-order circle instead of full-body figures. They're easier to read at a glance and keep the circle compact.</p>
+  <p class="spec">Playtest version of the 4-player circle (temporary art):</p>
+  <div class="imgs"><figure><img src="turn-order-4p-playtest.png" alt=""><figcaption>4-player turn order used in playtesting</figcaption></figure></div>
+  <div class="imgs"><figure><img src="../public/assets/board.png" alt=""><figcaption>Current main board</figcaption></figure></div>
+</section>
+
+<!-- ============================================================ -->
+<section class="task">
+  <header><span class="num">5</span><h2>Review the Beware! / Hint! box on the player boards</h2><span class="tag">review</span></header>
+  <p>New this round: a full-width box at the bottom of the rules side, tinted in the Elemental's colour, with <b>Beware!</b> on the left and <b>Hint!</b> on the right. Please look at its design and how it sits with the other boxes.</p>
+  <ul>
+    <li>Earth and Water have long texts, so their tip text had to be smaller than the other rules text. Room for improvement here.</li>
+    <li>Aethora (Air) and Aeterna don't have their texts yet (shown as “text to come”).</li>
+  </ul>
+  <div class="imgs">
+    <figure><img src="boards/3p_earth.png" alt=""><figcaption>Earth: two hints, smallest text</figcaption></figure>
+    <figure><img src="boards/3p_fire.png" alt=""><figcaption>Fire</figcaption></figure>
+    <figure><img src="boards/4p_aeterna.png" alt=""><figcaption>Aeterna (rebuilt in the new style)</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="task">
+  <header><span class="num">6</span><h2>Face icons for the Elementals, and a single Air icon</h2><span class="tag new">new icons</span></header>
+  <p>In the rule texts, other Elementals are now shown with their full-body figure (e.g. “Catch [Fire Elemental]”), which is hard to read at small size. We'd like a set of <b>face icons</b> to use in the text instead:</p>
+  <ul>
+    <li><span class="earth">Earth</span>, <span class="water">Water</span>, <span class="fire">Fire</span> and <span class="air">Air</span> Elementals (the Stone Minion probably too).</li>
+    <li><span class="air">Air</span>: the current icon shows <b>both Air figures standing together</b>. We also need an icon with <b>just one</b> of them (basically the current icon cut in half), for rules about a single figure.</li>
+  </ul>
+  <p class="spec"><b>Also used in:</b> the turn-order circle on the main board (task 4), at a larger size.<br><b>Used at:</b> about 4–5 mm high next to text (Win Condition, Start of Turn, Beware! / Hint!, abilities), so they must read clearly at that size, on a dark background.
+  <b>Deliver:</b> transparent PNG, at least 512 px.</p>
+</section>
+
+<!-- ============================================================ -->
+<section class="task">
+  <header><span class="num">7</span><h2>Wind-direction spaces next to the compass (4-player side of the map)</h2><span class="tag new">new</span></header>
+  <p>On the <b>4-player side</b> of the main board, add <b>six small spaces</b> around/next to the compass, Players put a small token or marker on one of them to show which way the wind is blowing. The wind is only used in 2 vs 2 (with <span class="air">Air</span>), so the 3-player side doesn't need them.</p>
+  <p>The board is made of hexes, so the wind can only blow in the six hex directions: <b>NE, E, SE, SW, W, NW</b> (never straight N or S). That means three spaces on the right and three on the left. On a hex board the diagonals are 60° from East/West, not 45°, so the NE/NW/SE/SW markers on the compass ring should move to line up with the spaces.</p>
+  <p class="spec"><b>Size:</b> each space should fit the wind marker (a cube or small token; size to be decided, about 15–20 mm is a reasonable start).</p>
+  <div class="imgs"><figure><img src="mockup-wind-spaces.png" alt=""><figcaption>Mockup: six spaces around the compass, cube on East</figcaption></figure>
+  <figure><img src="compass-current.png" alt=""><figcaption>Current compass</figcaption></figure></div>
+</section>
+
+<!-- Add new tasks above this line: copy a <section class="task"> block and change the number. -->
+
+<p class="note">Source files: player boards <code>Elemental_cards_120x205.psd</code> (outdated text in places; the rendered boards in <code>boards/</code> are the current version), cards <code>special cards/special_Card.psd</code> and <code>Special_illustrations.psd</code>.</p>
+
+</main>
+</body>
+</html>
